@@ -1,0 +1,346 @@
+[
+  {
+    "caseId": "clean-101",
+    "inputHash": "5bb1266f1eba821f476941db0362321b4e20e5a627f17765af7a44876c3c5da3",
+    "analysis": {
+      "observations": [
+        {
+          "text": "F-e958e4678bd41e18-2 and F-6e7605ad38b7f849-2 record the same account (user2).",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-6e7605ad38b7f849-2"
+          ]
+        },
+        {
+          "text": "F-e958e4678bd41e18-2 and F-9056393e69224b1f-2 record the same account (user2).",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-9056393e69224b1f-2"
+          ]
+        },
+        {
+          "text": "F-e958e4678bd41e18-2 and F-0ef43109394427d3-2 record the same account (user2).",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-0ef43109394427d3-2"
+          ]
+        },
+        {
+          "text": "F-e958e4678bd41e18-2 and F-6e7605ad38b7f849-2 share a parsed IP (10.20.0.21). Shared IP does not establish a common actor.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-6e7605ad38b7f849-2"
+          ]
+        }
+      ],
+      "hypotheses": [
+        {
+          "type": "shared_infrastructure",
+          "text": "Shared infrastructure or NAT could explain the apparent connection. Check address translation and host ownership.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-6e7605ad38b7f849-2"
+          ]
+        },
+        {
+          "type": "shared_infrastructure",
+          "text": "Shared infrastructure or NAT could explain the apparent connection. Check address translation and host ownership.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-9056393e69224b1f-2"
+          ]
+        }
+      ],
+      "alternatives": [
+        {
+          "id": "C-f75712597fcb62a0",
+          "from": "F-e958e4678bd41e18-2",
+          "to": "F-6e7605ad38b7f849-2",
+          "status": "proposed",
+          "reason": "Candidate: same account “user2”; shared IP 10.20.0.21; timestamps 9 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "text": "Review proposed connection F-e958e4678bd41e18-2 → F-6e7605ad38b7f849-2. Candidate: same account “user2”; shared IP 10.20.0.21; timestamps 9 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-6e7605ad38b7f849-2"
+          ]
+        },
+        {
+          "id": "C-eea84349ad1fefd5",
+          "from": "F-e958e4678bd41e18-2",
+          "to": "F-9056393e69224b1f-2",
+          "status": "proposed",
+          "reason": "Candidate: same account “user2”; timestamps 16 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "text": "Review proposed connection F-e958e4678bd41e18-2 → F-9056393e69224b1f-2. Candidate: same account “user2”; timestamps 16 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-9056393e69224b1f-2"
+          ]
+        }
+      ],
+      "missingEvidence": [],
+      "nextSteps": [
+        {
+          "type": "endpoint_process",
+          "text": "Obtain parent process, command line, executable hash and process-instance telemetry.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2"
+          ]
+        },
+        {
+          "type": "network_payload",
+          "text": "Obtain network destination and transfer context; request/byte counts alone do not prove theft.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2"
+          ]
+        }
+      ]
+    },
+    "audit": {
+      "acceptedClaims": [
+        {
+          "valid": true,
+          "text": "F-e958e4678bd41e18-2 and F-6e7605ad38b7f849-2 record the same account (user2).",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-6e7605ad38b7f849-2"
+          ],
+          "type": "same_account"
+        },
+        {
+          "valid": true,
+          "text": "F-e958e4678bd41e18-2 and F-9056393e69224b1f-2 record the same account (user2).",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-9056393e69224b1f-2"
+          ],
+          "type": "same_account"
+        },
+        {
+          "valid": true,
+          "text": "F-e958e4678bd41e18-2 and F-0ef43109394427d3-2 record the same account (user2).",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-0ef43109394427d3-2"
+          ],
+          "type": "same_account"
+        },
+        {
+          "valid": true,
+          "text": "F-e958e4678bd41e18-2 and F-6e7605ad38b7f849-2 share a parsed IP (10.20.0.21). Shared IP does not establish a common actor.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-6e7605ad38b7f849-2"
+          ],
+          "type": "same_ip"
+        }
+      ],
+      "rejected": [
+        {
+          "reason": "Coverage assertion is not supported by the supplied summary."
+        }
+      ],
+      "rawVerdict": "undetermined",
+      "verdict": "undetermined"
+    },
+    "coverage": {
+      "totalRecords": 64,
+      "omittedRecords": 52,
+      "sources": [
+        {
+          "source": "windows-security.xml",
+          "records": 16,
+          "first": "2026-10-24T21:00:00.000Z",
+          "last": "2026-10-24T21:05:51.000Z",
+          "largestObservedGapSeconds": 48,
+          "assumptions": []
+        },
+        {
+          "source": "linux-auth.log",
+          "records": 16,
+          "first": "2026-10-24T21:00:09.000Z",
+          "last": "2026-10-24T21:06:57.000Z",
+          "largestObservedGapSeconds": 49,
+          "assumptions": []
+        },
+        {
+          "source": "web-access.log",
+          "records": 16,
+          "first": "2026-10-24T21:00:19.000Z",
+          "last": "2026-10-24T21:06:25.000Z",
+          "largestObservedGapSeconds": 45,
+          "assumptions": []
+        },
+        {
+          "source": "endpoint.jsonl",
+          "records": 16,
+          "first": "2026-10-24T21:00:24.000Z",
+          "last": "2026-10-24T21:06:14.000Z",
+          "largestObservedGapSeconds": 47,
+          "assumptions": []
+        }
+      ],
+      "expectedSources": [
+        "windows-security.xml",
+        "linux-auth.log",
+        "web-access.log",
+        "endpoint.jsonl"
+      ],
+      "meaning": "Observed records, not verified source completeness. Uneven counts or time gaps do not prove deletion."
+    },
+    "contextIds": [
+      "F-e958e4678bd41e18-2",
+      "F-6e7605ad38b7f849-2",
+      "F-9056393e69224b1f-2",
+      "F-0ef43109394427d3-2",
+      "F-0ef43109394427d3-12",
+      "F-0ef43109394427d3-5",
+      "F-0ef43109394427d3-15",
+      "F-0ef43109394427d3-8",
+      "F-e958e4678bd41e18-1",
+      "F-6e7605ad38b7f849-1",
+      "F-9056393e69224b1f-1",
+      "F-0ef43109394427d3-1"
+    ],
+    "model": "qwen3:4b · offline 600s allowance",
+    "generatedAt": "2026-11-28T08:21:24.307Z",
+    "rawOutput": {
+      "claims": [
+        {
+          "type": "same_account",
+          "recordIds": [
+            "F-e958e4678bd41e18-2",
+            "F-6e7605ad38b7f849-2"
+          ]
+        },
+        {
+          "type": "same_account",
+          "recordIds": [
+            "F-e958e4678bd41e18-2",
+            "F-9056393e69224b1f-2"
+          ]
+        },
+        {
+          "type": "same_account",
+          "recordIds": [
+            "F-e958e4678bd41e18-2",
+            "F-0ef43109394427d3-2"
+          ]
+        },
+        {
+          "type": "same_ip",
+          "recordIds": [
+            "F-e958e4678bd41e18-2",
+            "F-6e7605ad38b7f849-2"
+          ]
+        }
+      ],
+      "hypotheses": [
+        {
+          "type": "shared_infrastructure",
+          "recordIds": [
+            "F-e958e4678bd41e18-2",
+            "F-6e7605ad38b7f849-2"
+          ]
+        },
+        {
+          "type": "shared_infrastructure",
+          "recordIds": [
+            "F-e958e4678bd41e18-2",
+            "F-9056393e69224b1f-2"
+          ]
+        }
+      ],
+      "nextChecks": [
+        "endpoint_process",
+        "network_payload"
+      ],
+      "coverageConcerns": [
+        "uneven_source_counts",
+        "uneven_source_counts"
+      ],
+      "priorityProposals": [
+        "C-f75712597fcb62a0",
+        "C-eea84349ad1fefd5"
+      ],
+      "verdict": "undetermined"
+    },
+    "modelHandlesOutput": {
+      "claims": [
+        {
+          "type": "same_account",
+          "recordIds": [
+            "E1",
+            "E2"
+          ]
+        },
+        {
+          "type": "same_account",
+          "recordIds": [
+            "E1",
+            "E3"
+          ]
+        },
+        {
+          "type": "same_account",
+          "recordIds": [
+            "E1",
+            "E4"
+          ]
+        },
+        {
+          "type": "same_ip",
+          "recordIds": [
+            "E1",
+            "E2"
+          ]
+        }
+      ],
+      "hypotheses": [
+        {
+          "type": "shared_infrastructure",
+          "recordIds": [
+            "E1",
+            "E2"
+          ]
+        },
+        {
+          "type": "shared_infrastructure",
+          "recordIds": [
+            "E1",
+            "E3"
+          ]
+        }
+      ],
+      "nextChecks": [
+        "endpoint_process",
+        "network_payload"
+      ],
+      "coverageConcerns": [
+        "uneven_source_counts",
+        "uneven_source_counts"
+      ],
+      "priorityProposals": [
+        "P1",
+        "P2"
+      ],
+      "verdict": "undetermined"
+    },
+    "timing": {
+      "wallSeconds": 265.18,
+      "loadSeconds": 14.8691323,
+      "generationSeconds": 143.657395,
+      "promptTokens": 3143,
+      "outputTokens": 268
+    },
+    "boundary": "Code verifies only these parsed-field fact types. Hypotheses and next checks remain unverified. No incident verdict was established.",
+    "feasibilityOnly": true,
+    "score": {
+      "claims": 4,
+      "trueClaims": 4,
+      "citations": 12,
+      "invalidCitations": 0,
+      "benignAttackVerdict": false,
+      "specificGapFlag": true
+    }
+  }
+]

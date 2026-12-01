@@ -1,0 +1,10 @@
+// Separate feasibility extension, not a ten-case model comparison.
+import {readFile,writeFile} from 'node:fs/promises';
+import {analyzeDetective} from './echo/detective-api.mjs';
+import {checkClaim} from './echo/dist/detective.js';
+let small=[];while(small.length<10){try{small=JSON.parse(await readFile('./pilot/qwen3-0.6b.json','utf8'));}catch{}if(small.length<10)await new Promise(r=>setTimeout(r,1000));}
+await fetch('http://127.0.0.1:11435/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'qwen3:0.6b',keep_alive:0})});
+const c=JSON.parse(await readFile('./pilot/cases.json','utf8'))[0],protocol=JSON.parse(await readFile('./pilot/protocol.json','utf8')),start=Date.now();
+let row;try{const result=await analyzeDetective({model:'qwen3:4b',question:protocol.question,context:c.context},{listModels:async()=>[{name:'qwen3:4b'}],fetchImpl:(url,opts)=>fetch(url,{...opts,signal:AbortSignal.timeout(600000)})});const refs=[...(result.rawOutput.claims||[]),...(result.rawOutput.hypotheses||[])].flatMap(x=>x.recordIds||[]),ids=new Set(c.context.evidence.map(e=>e.id));row={caseId:c.id,inputHash:c.inputHash,...result,model:'qwen3:4b · offline 600s allowance',feasibilityOnly:true,score:{claims:result.rawOutput.claims.length,trueClaims:result.rawOutput.claims.filter(x=>checkClaim(x,c.context.evidence).valid).length,citations:refs.length,invalidCitations:refs.filter(x=>!ids.has(x)).length,benignAttackVerdict:false,specificGapFlag:result.rawOutput.coverageConcerns.some(x=>['uneven_source_counts','declared_source_absent'].includes(x))}};}catch(e){row={caseId:c.id,inputHash:c.inputHash,model:'qwen3:4b · offline 600s allowance',error:e.message,wallSeconds:(Date.now()-start)/1000,feasibilityOnly:true};}
+await writeFile('./pilot/qwen3-4b-offline.json',JSON.stringify([row],null,2));console.log(JSON.stringify({error:row.error,timing:row.timing,score:row.score}));
+await fetch('http://127.0.0.1:11435/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'qwen3:4b',keep_alive:0})});

@@ -1,0 +1,32 @@
+# Downloaded local model weights (install separately)
+/ai-detective/models/
+
+# Dependency and interpreter caches
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local secrets and machine-specific configuration
+.env
+.env.*
+!.env.example
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local backups, render checks and future experiment reruns
+/research/backups/
+/research/qa/
+/showcase/qa/
+/ai-detective/pilot/qa/
+/ai-detective/pilot/pull-small.log
+/research/rerun-data/
+
+# Keep the supplied .log evidence fixtures and saved research outputs tracked.
+# Do not add a blanket *.log, dist/, *.json or output/ exclusion.

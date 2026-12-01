@@ -1,0 +1,10 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import http from 'node:http';
+import {buildDetectiveContext} from '../dist/detective.js';
+test('HTTP chat route discovers local models and withholds false facts and verdicts end to end',async t=>{
+ const mock=http.createServer(async(req,res)=>{res.setHeader('Content-Type','application/json');if(req.url==='/api/tags')return res.end(JSON.stringify({models:[{name:'test:local',size:123},{name:'remote',size:123,remote_host:'https://example.invalid'}]}));let body='';for await(const part of req)body+=part;const request=JSON.parse(body);assert.equal(request.think,false);res.end(JSON.stringify({message:{content:JSON.stringify({claims:[{type:'same_account',recordIds:['E1','E2']},{type:'same_ip',recordIds:['E1','E2']}],hypotheses:[],nextChecks:[],coverageConcerns:[],priorityProposals:[],verdict:'attack'})}}));});
+ await new Promise(resolve=>mock.listen(0,'127.0.0.1',resolve));t.after(()=>mock.close());process.env.ECHO_OLLAMA_URL='http://127.0.0.1:'+mock.address().port;
+ const {createServer}=await import('../server.mjs');const server=createServer(0);await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));t.after(()=>server.close());const url='http://127.0.0.1:'+server.address().port;
+ const models=await (await fetch(url+'/api/llm/models')).json();assert.deepEqual(models.models.map(m=>m.name),['test:local']);
+ const events=['alice','bob'].map((user,i)=>({id:'R'+i,source:'source'+i,timestamp:`2026-01-01T00:00:0${i}Z`,raw:'test',fields:{user,sourceIp:'10.0.0.1'}}));const context=buildDetectiveContext({events,links:[]},'R0');
+ const response=await fetch(url+'/api/llm/chat',{method:'POST',headers:{'Content-Type':'application/json','X-Echo-Request':'1'},body:JSON.stringify({model:'test:local',question:'Investigate',context})});const result=await response.json();assert.equal(response.status,200,JSON.stringify(result));assert.equal(result.audit.acceptedClaims.length,1);assert.equal(result.audit.rejected.length,2);assert.equal(result.audit.verdict,'undetermined');assert.equal(result.rawOutput.verdict,'attack');assert.deepEqual(result.contextIds,['R0','R1']);
+});

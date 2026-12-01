@@ -1,0 +1,5 @@
+import {coverageFacts} from './detective.js';
+export function automaticCollectionMarkup(coverage,esc){
+ const facts=coverageFacts(coverage),sources=coverage?.sources||[],missing=(coverage?.expectedSources||[]).filter(name=>!sources.some(s=>s.source===name));
+ return `<section class="collection-checks"><h3>Automatic collection checks · independent of AI</h3>${facts.declared_source_absent?`<p><b>Declared source absent:</b> ${missing.map(esc).join(', ')}. Request this collection or document why it is unavailable.</p>`:''}${facts.uneven_source_counts?`<p><b>Unequal observed counts:</b> ${sources.map(s=>`${esc(s.source)}: ${s.records}`).join('; ')}. Check the collection manifest; unequal counts do not prove deletion.</p>`:''}${facts.clock_assumptions?'<p><b>Timestamp assumptions present.</b> Inspect provenance and validate offsets independently.</p>':''}<p>${coverage?.totalRecords||0} imported records; collection completeness remains unverified. These checks use the full collection summary, not just the retrieved subset.</p></section>`;
+}

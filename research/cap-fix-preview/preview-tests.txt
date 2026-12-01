@@ -1,0 +1,44 @@
+✔ a capped search reports an exact full count and preserves its chronological prefix (12.8623ms)
+✔ exactly 150 candidates is complete rather than a false truncation warning (11.5201ms)
+✔ the comparison budget yields a lower bound rather than a false exact total (294.2181ms)
+✔ candidate totals exclude same-source records and pairs already reviewed (1.4376ms)
+✔ source evidence has unique IDs, ordered times and valid entities (2.3776ms)
+✔ every relationship cites existing evidence and carries a rationale (1.4526ms)
+✔ maintenance and exfiltration remain distinct from attack facts (0.8147ms)
+✔ benchmark ground truth is reproducible and includes attack, benign and unrelated activity (8.0122ms)
+✔ all generated formats parse without labels and known clock correction restores record time (48.3378ms)
+✔ precision and both recall denominators distinguish wrong links from missing records (1.3007ms)
+✔ timing baseline shares source exclusions and operational cap while fields empty yield no ECHO links (16.8634ms)
+✔ complete case imports chronologically with evidence and all relationships (6.5178ms)
+✔ CSV and JSON evidence arrays preserve original record text (6.5785ms)
+✔ quoted CSV handles commas, escaped quotes, BOM, CRLF and newlines (0.8927ms)
+✔ notes, decisions and entities survive export/re-import (1.5254ms)
+✔ appending evidence keeps prior work and expands timeline to actual timestamps (1.3002ms)
+✔ duplicate IDs and broken links reject entire import (1.5386ms)
+✔ invalid timestamp, enums, malformed CSV and oversized files produce actionable errors (10.0295ms)
+✔ foreign case timestamps and source strings stay data, and evidence can be frozen (0.6985ms)
+✔ analysis requires real context IDs on every item (4.209ms)
+✔ local chat uses structured schema, no cloud, bounded records and no evidence mutation (4.1872ms)
+✔ API rejects cross-site origins and non-loopback hosts (0.2562ms)
+✔ older server 404 is diagnosed separately from Ollama not running (2.6457ms)
+✔ available installed models can be selected without a disabled assistant mode (6.1555ms)
+✔ empty model list, unavailable Ollama and broken API get distinct recovery messages (1.0151ms)
+✔ Windows XML extracts typed fields, immutable raw snippets and UTC source time (26.9434ms)
+✔ syslog requires explicit missing-year/timezone assumptions and accounts for failures (6.4715ms)
+✔ web access parses response details without assigning intent (3.5203ms)
+✔ JSONL/ECS and custom CSV mapping normalize different field conventions (3.7634ms)
+✔ clock corrections preserve original timestamp and provenance survives export (9.8911ms)
+✔ cross-source matches are proposals; time alone does not link records; rejection is retained (16.8858ms)
+✔ XML entity declarations and invalid dates are rejected, explicit offsets stay authoritative (2.4298ms)
+✔ relationship cards explain both records, their sources and review actions (6.1151ms)
+✔ relationship filters cover entire case or selected event without hiding unmatched endpoint (2.3306ms)
+✔ reverse time and imported links remain explicit and all source text is escaped (0.5159ms)
+✔ local server serves app assets and rejects unsafe or unsupported API requests (91.5412ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 864.6993

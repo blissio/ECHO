@@ -1,0 +1,27 @@
+ISOLATED CAP WARNING PREVIEW
+
+Start with Start Cap Warning Preview.bat, then open http://127.0.0.1:4603/.
+The original echo folder and port 4600 are unchanged. Browser cases on port 4603
+are separate from the original browser origin. The pre-change working copy is
+archived at research/backups/pre-revision-working-copy.zip.
+
+This preview continues counting matches after the 150 returned-link limit,
+within the existing 100000-comparison budget. It reports an exact candidate
+count only if that search finishes. Otherwise it reports a lower bound and
+explicitly says the total is unknown. Returned links retain chronological order.
+
+Add a batch and search again to access remaining matches. Existing accepted,
+rejected and proposed pairs are excluded from new counts and retained in the case.
+This fixes visibility and batch guidance; it does not rank evidence, improve
+individual link precision, estimate clock offsets or establish source completeness.
+
+Browser verification with the fictional seed-101 fixture:
+  first search: 150 of 408, 258 more available
+  after first batch: 150 of 258, 108 more available
+  after second batch: all 108 remaining candidates
+  after third batch: no new candidates
+Screenshot: research/figures/cap-warning-preview.jpg
+Automated validation: 36 tests passed, including four cap-specific behavioral tests.
+
+The original 8640-run experiment remains tied to the original source hashes.
+Use the original echo/experiments scripts to reproduce those results.

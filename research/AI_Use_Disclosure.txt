@@ -1,0 +1,13 @@
+DRAFT AI USE DISCLOSURE FOR STUDENT REVIEW
+
+I used the Codex AI assistant for interface and supporting application code,
+testing and experiment automation, analysis, and documentation drafting.
+My project direction focuses on reconstructing fragmented evidence while
+keeping analyst judgment visible. The reported measurements come from saved
+synthetic experiment executions with ground truth, source hashes and audit
+checks; they are not invented performance examples.
+
+This statement describes the assistance actually used. It should not be reduced
+to UI work and some testing, because that would omit substantial assistance.
+The policy summary supplied permits AI-assisted coding. A syllabus file was not
+available to check rules for AI-assisted writing, analysis or required attribution.

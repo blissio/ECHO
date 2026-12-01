@@ -1,0 +1,64 @@
+ECHO TALK NOTES
+
+OPENING
+Perfect recall is guaranteed by the generator, so that is not the finding.
+The failures are.
+
+By guaranteed, I mean the aligned, complete, uncapped, account-enabled baseline:
+the four records in every generated activity share an account and occur within
+30 seconds. This is a controlled failure experiment, not a claim of real-world
+attack-detection accuracy.
+
+THE DOTS
+I connected detection logs (LogScope), post-incident reconstruction, a
+time-scrubbing investigation UI, and optional local LLM assistance constrained
+by citation checks and analyst accountability.
+LogScope is a conceptual connection, not an implemented connector.
+
+FOUR FAILURES
+1. OR rules add alternative ways to match, not independent confidence.
+   At 30 seconds, precision was 58.6% for all fields versus 65.4% for account alone.
+2. A two-minute Linux clock error halved recall to 50% in the short window.
+3. Missing history can look clean: after 25% deletion, surviving-pair recall was
+   100%, but only 53.8% of the original relationships remained recoverable.
+4. A capped list can look complete: the 150 cap left 30.7% recall at 300 seconds.
+
+ANALYST ADVICE
+Fix clocks before widening the window. Record how the correction is justified.
+Do not treat a short proposal list as complete. Check source coverage and limits.
+Seek independent corroboration before trusting a link. Check another field or
+source context, while remembering that two shared fields can still be misleading.
+I did not test a two-field AND rule and do not claim that it guarantees accuracy.
+Record alternative explanations and the evidence that could disprove a link.
+I do not recommend a universal 30-second window.
+
+FIX STORY
+I kept a working-copy backup and left the measured baseline unchanged.
+In an isolated preview, the tool reports 150 of 408 and says 258 more are available.
+I verified batches of 150, 150 and 108, followed by no remaining new candidates.
+If the comparison budget is exhausted, it gives a lower bound and says the total
+is unknown. It does not pretend to have counted everything.
+All 36 preview tests pass. This is a preview change, not a new experiment result.
+
+AI SENTENCE
+AI is optional and secondary; I will not demo it live. The four-probe table tests
+the citation validator, not model reasoning or an LLM hallucination rate.
+
+IF ASKED ABOUT THE GENERATOR
+Yes, I designed it with knowledge of the rules. Exact accounts and short episodes
+favor the clean baseline. I am not presenting perfect recall as a discovery.
+I am showing the failure conditions and separating surviving evidence from
+the original history. A real-world or held-out corpus is future validation.
+
+IF ASKED ABOUT AI USE
+AI assistance included UI and application implementation, tests and experiment
+automation, analysis, and documentation drafting. It was not limited to UI work.
+The project direction and requirements were supplied through iterative review.
+The measurements come from saved program executions, with source hashes and
+audit checks. I should be able to explain the definitions and reproduce them.
+
+COURSE POLICY
+The supplied policy summary permits AI-assisted coding and emphasizes solving
+the problem. No syllabus file was available to verify detailed disclosure rules
+or whether AI-assisted writing and analysis are also permitted. Review the full
+policy before using the draft disclosure or submitting the text.

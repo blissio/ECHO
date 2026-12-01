@@ -1,0 +1,8 @@
+{
+  "kind": "Feasibility extension, separate from ten-case small-model pilot",
+  "model": "qwen3:4b",
+  "case": "clean-101",
+  "timeoutSeconds": 600,
+  "reason": "Initial full-context smoke request timed out at 240 seconds. Try one clean-101 pilot input offline after unloading the small model. The schema and inference options are unchanged, but the pilot anchor, question and declared plan differ from the initial smoke request.",
+  "comparisonLimit": "One case only. Not a matched ten-case comparison, not a model ranking. Retain both timeout and extension outcome."
+}

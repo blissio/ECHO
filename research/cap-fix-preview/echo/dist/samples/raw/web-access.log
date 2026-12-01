@@ -1,0 +1,4 @@
+10.14.8.23 - mchen [24/Oct/2026:21:26:00 +0000] "GET /finance/ HTTP/1.1" 200 2931 "-" "Mozilla/5.0"
+10.14.8.23 - mchen [24/Oct/2026:21:27:02 +0000] "GET /finance/FY27/forecast.xlsx HTTP/1.1" 200 230400 "https://intranet.example/finance/" "Mozilla/5.0"
+10.14.5.7 - svc_health [24/Oct/2026:21:27:04 +0000] "GET /health HTTP/1.1" 200 32 "-" "HealthCheck/1.0"
+198.51.100.20 - - [24/Oct/2026:21:29:00 +0000] "GET /admin HTTP/1.1" 404 132 "-" "curl/8.0"

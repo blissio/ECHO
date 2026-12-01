@@ -1,0 +1,16 @@
+2026-10-24T21:00:09.000Z gateway-1 sshd[1234]: Accepted publickey for svc_admin from 10.20.0.20 port 52010 ssh2
+2026-10-24T21:00:57.000Z gateway-2 sshd[1234]: Accepted publickey for user2 from 10.20.0.21 port 52010 ssh2
+2026-10-24T21:01:29.000Z gateway-1 sshd[1234]: Accepted publickey for svc_admin from 10.20.0.22 port 52010 ssh2
+2026-10-24T21:02:05.000Z gateway-2 sshd[1234]: Accepted publickey for svc_admin from 10.20.0.23 port 52010 ssh2
+2026-10-24T21:02:47.000Z gateway-1 sshd[1234]: Accepted publickey for user5 from 10.20.0.24 port 52010 ssh2
+2026-10-24T21:03:25.000Z gateway-2 sshd[1234]: Accepted publickey for user6 from 10.20.0.25 port 52010 ssh2
+2026-10-24T21:03:56.000Z gateway-1 sshd[1234]: Accepted publickey for svc_admin from 10.20.0.26 port 52010 ssh2
+2026-10-24T21:04:36.000Z gateway-2 sshd[1234]: Accepted publickey for user8 from 10.20.0.27 port 52010 ssh2
+2026-10-24T21:05:15.000Z gateway-1 sshd[1234]: Accepted publickey for svc_admin from 10.20.0.28 port 52010 ssh2
+2026-10-24T21:06:00.000Z gateway-2 sshd[1234]: Accepted publickey for user10 from 10.20.0.29 port 52010 ssh2
+2026-10-24T21:06:49.000Z gateway-1 sshd[1234]: Accepted publickey for visitor2 from 198.51.100.11 port 52010 ssh2
+2026-10-24T21:06:57.000Z gateway-1 sshd[1234]: Accepted publickey for visitor6 from 198.51.100.11 port 52010 ssh2
+2026-10-24T21:00:52.000Z gateway-1 sshd[1234]: Accepted publickey for svc_admin from 198.51.100.11 port 52010 ssh2
+2026-10-24T21:03:18.000Z gateway-1 sshd[1234]: Accepted publickey for visitor14 from 198.51.100.11 port 52010 ssh2
+2026-10-24T21:01:10.000Z gateway-1 sshd[1234]: Accepted publickey for visitor18 from 198.51.100.11 port 52010 ssh2
+2026-10-24T21:00:40.000Z gateway-1 sshd[1234]: Accepted publickey for svc_admin from 198.51.100.11 port 52010 ssh2

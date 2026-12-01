@@ -1,0 +1,4 @@
+Checked: 2026-11-28T02:24:17.6738359-05:00
+Command: ollama list
+NAME    ID    SIZE    MODIFIED 
+No installed models were listed. No inference was evaluated in this study.

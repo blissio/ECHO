@@ -1,0 +1,29 @@
+{
+  "auditedAt": "2026-11-28T07:37:52.730Z",
+  "factorialRows": 8640,
+  "uniqueRows": 8640,
+  "summaryGroups": 432,
+  "clockCorrectionControls": 60,
+  "noUncappedTruncation": true,
+  "allMetricIdentitiesValid": true,
+  "summaryMatchesRawRows": true,
+  "sourceHashesMatch": true,
+  "citationGateProbes": [
+    {
+      "name": "supported_reference",
+      "accepted": true
+    },
+    {
+      "name": "invented_reference",
+      "accepted": false
+    },
+    {
+      "name": "missing_reference",
+      "accepted": false
+    },
+    {
+      "name": "unsupported_conclusion_real_reference",
+      "accepted": true
+    }
+  ]
+}

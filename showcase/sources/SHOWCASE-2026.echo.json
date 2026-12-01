@@ -1,0 +1,543 @@
+{
+  "schemaVersion": 1,
+  "case": {
+    "id": "SHOWCASE-2026",
+    "title": "Mixed Source Investigation Showcase",
+    "description": "Do these authentication and file-access records support a connected incident, or are there competing explanations?",
+    "fictional": true
+  },
+  "timeline": {
+    "start": "2026-10-24T21:08:00.000Z",
+    "end": "2026-10-24T21:31:00.000Z"
+  },
+  "events": [
+    {
+      "id": "F-5e3f8ddbdf300975-1",
+      "timestamp": "2026-10-24T21:08:00.000Z",
+      "layer": "system",
+      "severity": "medium",
+      "source": "gateway01 / syslog",
+      "actor": "admin",
+      "entity": "gateway01",
+      "title": "sshd[2231]: Failed password for invalid user admin from 198.51.100.20 port 51992 ssh2",
+      "description": "Parsed syslog message. Missing fields remain unspecified.",
+      "raw": "Oct 24 17:08:00 gateway01 sshd[2231]: Failed password for invalid user admin from 198.51.100.20 port 51992 ssh2",
+      "fields": {
+        "host": "gateway01",
+        "user": "admin",
+        "sourceIp": "198.51.100.20",
+        "process": "sshd",
+        "action": "logon_failed"
+      },
+      "provenance": {
+        "filename": "linux-auth.log",
+        "sha256": "5e3f8ddbdf300975eddfd6f712c6bcc364710a6b451c6b292d0002927c7c3c28",
+        "line": 1,
+        "parser": "syslog",
+        "originalTimestamp": "Oct 24 17:08:00",
+        "timezone": "-04:00",
+        "year": "2026",
+        "clockOffsetSeconds": 0,
+        "assumptions": [
+          "Year 2026 supplied by investigator; review year rollover.",
+          "UTC offset -04:00 supplied by investigator."
+        ]
+      },
+      "minute": 0,
+      "time": "21:08:00"
+    },
+    {
+      "id": "F-f0711cf3d702e276-1",
+      "timestamp": "2026-10-24T21:10:00.000Z",
+      "layer": "system",
+      "severity": "medium",
+      "source": "WS-23 / Security",
+      "actor": "mchen",
+      "entity": "WS-23",
+      "title": "Failed logon (4625)",
+      "description": "Parsed Windows source record. Interpret the event fields in context.",
+      "raw": "<Event xmlns=\"http://schemas.microsoft.com/win/2004/08/events/event\"><System><Provider Name=\"Microsoft-Windows-Security-Auditing\"/><EventID>4625</EventID><TimeCreated SystemTime=\"2026-10-24T21:10:00.000Z\"/><Channel>Security</Channel><Computer>WS-23</Computer></System><EventData><Data Name=\"TargetUserName\">mchen</Data><Data Name=\"IpAddress\">198.51.100.20</Data><Data Name=\"TargetLogonId\">0x18A</Data><Data Name=\"Status\">0xC000006D</Data></EventData></Event>",
+      "fields": {
+        "host": "WS-23",
+        "user": "mchen",
+        "sourceIp": "198.51.100.20",
+        "sessionId": "0x18A",
+        "action": "logon_failed",
+        "eventCode": "4625"
+      },
+      "provenance": {
+        "filename": "windows-security.xml",
+        "sha256": "f0711cf3d702e276bca028513165a41f180f5745ae218813dd77f7c1792970d1",
+        "line": 3,
+        "parser": "windows-xml",
+        "originalTimestamp": "2026-10-24T21:10:00.000Z",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 2,
+      "time": "21:10:00"
+    },
+    {
+      "id": "F-f0711cf3d702e276-2",
+      "timestamp": "2026-10-24T21:12:00.000Z",
+      "layer": "system",
+      "severity": "low",
+      "source": "WS-23 / Security",
+      "actor": "mchen",
+      "entity": "WS-23",
+      "title": "Successful logon (4624)",
+      "description": "Parsed Windows source record. Interpret the event fields in context.",
+      "raw": "<Event xmlns=\"http://schemas.microsoft.com/win/2004/08/events/event\"><System><Provider Name=\"Microsoft-Windows-Security-Auditing\"/><EventID>4624</EventID><TimeCreated SystemTime=\"2026-10-24T21:12:00.000Z\"/><Channel>Security</Channel><Computer>WS-23</Computer></System><EventData><Data Name=\"TargetUserName\">mchen</Data><Data Name=\"IpAddress\">10.14.8.23</Data><Data Name=\"TargetLogonId\">0x18B</Data><Data Name=\"LogonType\">3</Data></EventData></Event>",
+      "fields": {
+        "host": "WS-23",
+        "user": "mchen",
+        "sourceIp": "10.14.8.23",
+        "sessionId": "0x18B",
+        "action": "logon_success",
+        "eventCode": "4624"
+      },
+      "provenance": {
+        "filename": "windows-security.xml",
+        "sha256": "f0711cf3d702e276bca028513165a41f180f5745ae218813dd77f7c1792970d1",
+        "line": 4,
+        "parser": "windows-xml",
+        "originalTimestamp": "2026-10-24T21:12:00.000Z",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 4,
+      "time": "21:12:00"
+    },
+    {
+      "id": "F-5e3f8ddbdf300975-2",
+      "timestamp": "2026-10-24T21:16:00.000Z",
+      "layer": "system",
+      "severity": "low",
+      "source": "gateway01 / syslog",
+      "actor": "mchen",
+      "entity": "gateway01",
+      "title": "sshd[2281]: Accepted publickey for mchen from 10.14.8.23 port 52010 ssh2",
+      "description": "Parsed syslog message. Missing fields remain unspecified.",
+      "raw": "Oct 24 17:16:00 gateway01 sshd[2281]: Accepted publickey for mchen from 10.14.8.23 port 52010 ssh2",
+      "fields": {
+        "host": "gateway01",
+        "user": "mchen",
+        "sourceIp": "10.14.8.23",
+        "process": "sshd",
+        "action": "logon_success"
+      },
+      "provenance": {
+        "filename": "linux-auth.log",
+        "sha256": "5e3f8ddbdf300975eddfd6f712c6bcc364710a6b451c6b292d0002927c7c3c28",
+        "line": 2,
+        "parser": "syslog",
+        "originalTimestamp": "Oct 24 17:16:00",
+        "timezone": "-04:00",
+        "year": "2026",
+        "clockOffsetSeconds": 0,
+        "assumptions": [
+          "Year 2026 supplied by investigator; review year rollover.",
+          "UTC offset -04:00 supplied by investigator."
+        ]
+      },
+      "minute": 8,
+      "time": "21:16:00"
+    },
+    {
+      "id": "F-5e3f8ddbdf300975-3",
+      "timestamp": "2026-10-24T21:16:01.000Z",
+      "layer": "system",
+      "severity": "low",
+      "source": "gateway01 / syslog",
+      "actor": "mchen",
+      "entity": "gateway01",
+      "title": "sshd[2281]: pam_unix(sshd:session): session opened for user mchen(uid=1001) by (uid=0)",
+      "description": "Parsed syslog message. Missing fields remain unspecified.",
+      "raw": "Oct 24 17:16:01 gateway01 sshd[2281]: pam_unix(sshd:session): session opened for user mchen(uid=1001) by (uid=0)",
+      "fields": {
+        "host": "gateway01",
+        "user": "mchen",
+        "process": "sshd",
+        "sessionId": "opened",
+        "action": "session_open"
+      },
+      "provenance": {
+        "filename": "linux-auth.log",
+        "sha256": "5e3f8ddbdf300975eddfd6f712c6bcc364710a6b451c6b292d0002927c7c3c28",
+        "line": 3,
+        "parser": "syslog",
+        "originalTimestamp": "Oct 24 17:16:01",
+        "timezone": "-04:00",
+        "year": "2026",
+        "clockOffsetSeconds": 0,
+        "assumptions": [
+          "Year 2026 supplied by investigator; review year rollover.",
+          "UTC offset -04:00 supplied by investigator."
+        ]
+      },
+      "minute": 8.016666666666667,
+      "time": "21:16:01"
+    },
+    {
+      "id": "F-5e3f8ddbdf300975-4",
+      "timestamp": "2026-10-24T21:20:00.000Z",
+      "layer": "system",
+      "severity": "low",
+      "source": "gateway01 / syslog",
+      "actor": "root",
+      "entity": "gateway01",
+      "title": "CRON[2300]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)",
+      "description": "Parsed syslog message. Missing fields remain unspecified.",
+      "raw": "Oct 24 17:20:00 gateway01 CRON[2300]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)",
+      "fields": {
+        "host": "gateway01",
+        "user": "root",
+        "process": "CRON",
+        "sessionId": "opened",
+        "action": "session_open"
+      },
+      "provenance": {
+        "filename": "linux-auth.log",
+        "sha256": "5e3f8ddbdf300975eddfd6f712c6bcc364710a6b451c6b292d0002927c7c3c28",
+        "line": 4,
+        "parser": "syslog",
+        "originalTimestamp": "Oct 24 17:20:00",
+        "timezone": "-04:00",
+        "year": "2026",
+        "clockOffsetSeconds": 0,
+        "assumptions": [
+          "Year 2026 supplied by investigator; review year rollover.",
+          "UTC offset -04:00 supplied by investigator."
+        ]
+      },
+      "minute": 12,
+      "time": "21:20:00"
+    },
+    {
+      "id": "F-f0711cf3d702e276-3",
+      "timestamp": "2026-10-24T21:21:00.000Z",
+      "layer": "system",
+      "severity": "low",
+      "source": "FS-01 / Security",
+      "actor": "svc_backup",
+      "entity": "FS-01",
+      "title": "Process created (4688)",
+      "description": "Parsed Windows source record. Interpret the event fields in context.",
+      "raw": "<Event xmlns=\"http://schemas.microsoft.com/win/2004/08/events/event\"><System><Provider Name=\"Microsoft-Windows-Security-Auditing\"/><EventID>4688</EventID><TimeCreated SystemTime=\"2026-10-24T21:21:00.000Z\"/><Channel>Security</Channel><Computer>FS-01</Computer></System><EventData><Data Name=\"SubjectUserName\">svc_backup</Data><Data Name=\"NewProcessName\">C:\\Program Files\\Backup\\BackupAgent.exe</Data><Data Name=\"SubjectLogonId\">0xB04</Data></EventData></Event>",
+      "fields": {
+        "host": "FS-01",
+        "user": "svc_backup",
+        "process": "C:\\Program Files\\Backup\\BackupAgent.exe",
+        "sessionId": "0xB04",
+        "action": "process_start",
+        "eventCode": "4688"
+      },
+      "provenance": {
+        "filename": "windows-security.xml",
+        "sha256": "f0711cf3d702e276bca028513165a41f180f5745ae218813dd77f7c1792970d1",
+        "line": 5,
+        "parser": "windows-xml",
+        "originalTimestamp": "2026-10-24T21:21:00.000Z",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 13,
+      "time": "21:21:00"
+    },
+    {
+      "id": "F-6fa11e6a7f9998fc-1",
+      "timestamp": "2026-10-24T21:26:00.000Z",
+      "layer": "network",
+      "severity": "low",
+      "source": "FS-01 / HTTP access",
+      "actor": "mchen",
+      "entity": "FS-01",
+      "title": "HTTP 200 · GET /finance/ HTTP/1.1",
+      "description": "Access-log request. A successful HTTP response does not establish intent or data theft.",
+      "raw": "10.14.8.23 - mchen [24/Oct/2026:21:26:00 +0000] \"GET /finance/ HTTP/1.1\" 200 2931 \"-\" \"Mozilla/5.0\"",
+      "fields": {
+        "host": "FS-01",
+        "user": "mchen",
+        "sourceIp": "10.14.8.23",
+        "action": "GET",
+        "path": "/finance/",
+        "status": "200",
+        "bytes": "2931"
+      },
+      "provenance": {
+        "filename": "web-access.log",
+        "sha256": "6fa11e6a7f9998fc3192f4ef36a67ec5da47a48b6d2ffb11c24a6b0cd78a123d",
+        "line": 1,
+        "parser": "web-access",
+        "originalTimestamp": "24/Oct/2026:21:26:00 +0000",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 18,
+      "time": "21:26:00"
+    },
+    {
+      "id": "F-6fa11e6a7f9998fc-2",
+      "timestamp": "2026-10-24T21:27:02.000Z",
+      "layer": "network",
+      "severity": "low",
+      "source": "FS-01 / HTTP access",
+      "actor": "mchen",
+      "entity": "FS-01",
+      "title": "HTTP 200 · GET /finance/FY27/forecast.xlsx HTTP/1.1",
+      "description": "Access-log request. A successful HTTP response does not establish intent or data theft.",
+      "raw": "10.14.8.23 - mchen [24/Oct/2026:21:27:02 +0000] \"GET /finance/FY27/forecast.xlsx HTTP/1.1\" 200 230400 \"https://intranet.example/finance/\" \"Mozilla/5.0\"",
+      "fields": {
+        "host": "FS-01",
+        "user": "mchen",
+        "sourceIp": "10.14.8.23",
+        "action": "GET",
+        "path": "/finance/FY27/forecast.xlsx",
+        "status": "200",
+        "bytes": "230400"
+      },
+      "provenance": {
+        "filename": "web-access.log",
+        "sha256": "6fa11e6a7f9998fc3192f4ef36a67ec5da47a48b6d2ffb11c24a6b0cd78a123d",
+        "line": 2,
+        "parser": "web-access",
+        "originalTimestamp": "24/Oct/2026:21:27:02 +0000",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 19.033333333333335,
+      "time": "21:27:02"
+    },
+    {
+      "id": "F-f0711cf3d702e276-4",
+      "timestamp": "2026-10-24T21:27:04.000Z",
+      "layer": "file",
+      "severity": "low",
+      "source": "FS-01 / Security",
+      "actor": "mchen",
+      "entity": "FS-01",
+      "title": "Object access (4663)",
+      "description": "Parsed Windows source record. Interpret the event fields in context.",
+      "raw": "<Event xmlns=\"http://schemas.microsoft.com/win/2004/08/events/event\"><System><Provider Name=\"Microsoft-Windows-Security-Auditing\"/><EventID>4663</EventID><TimeCreated SystemTime=\"2026-10-24T21:27:04.000Z\"/><Channel>Security</Channel><Computer>FS-01</Computer></System><EventData><Data Name=\"SubjectUserName\">mchen</Data><Data Name=\"ObjectName\">D:\\Finance\\FY27\\forecast.xlsx</Data><Data Name=\"ProcessName\">C:\\Windows\\System32\\svchost.exe</Data><Data Name=\"SubjectLogonId\">0x3F1</Data></EventData></Event>",
+      "fields": {
+        "host": "FS-01",
+        "user": "mchen",
+        "process": "C:\\Windows\\System32\\svchost.exe",
+        "sessionId": "0x3F1",
+        "action": "event",
+        "path": "D:\\Finance\\FY27\\forecast.xlsx",
+        "eventCode": "4663"
+      },
+      "provenance": {
+        "filename": "windows-security.xml",
+        "sha256": "f0711cf3d702e276bca028513165a41f180f5745ae218813dd77f7c1792970d1",
+        "line": 6,
+        "parser": "windows-xml",
+        "originalTimestamp": "2026-10-24T21:27:04.000Z",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 19.066666666666666,
+      "time": "21:27:04"
+    },
+    {
+      "id": "F-6fa11e6a7f9998fc-3",
+      "timestamp": "2026-10-24T21:27:04.000Z",
+      "layer": "network",
+      "severity": "low",
+      "source": "FS-01 / HTTP access",
+      "actor": "svc_health",
+      "entity": "FS-01",
+      "title": "HTTP 200 · GET /health HTTP/1.1",
+      "description": "Access-log request. A successful HTTP response does not establish intent or data theft.",
+      "raw": "10.14.5.7 - svc_health [24/Oct/2026:21:27:04 +0000] \"GET /health HTTP/1.1\" 200 32 \"-\" \"HealthCheck/1.0\"",
+      "fields": {
+        "host": "FS-01",
+        "user": "svc_health",
+        "sourceIp": "10.14.5.7",
+        "action": "GET",
+        "path": "/health",
+        "status": "200",
+        "bytes": "32"
+      },
+      "provenance": {
+        "filename": "web-access.log",
+        "sha256": "6fa11e6a7f9998fc3192f4ef36a67ec5da47a48b6d2ffb11c24a6b0cd78a123d",
+        "line": 3,
+        "parser": "web-access",
+        "originalTimestamp": "24/Oct/2026:21:27:04 +0000",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 19.066666666666666,
+      "time": "21:27:04"
+    },
+    {
+      "id": "F-6fa11e6a7f9998fc-4",
+      "timestamp": "2026-10-24T21:29:00.000Z",
+      "layer": "network",
+      "severity": "medium",
+      "source": "FS-01 / HTTP access",
+      "actor": "198.51.100.20",
+      "entity": "FS-01",
+      "title": "HTTP 404 · GET /admin HTTP/1.1",
+      "description": "Access-log request. A successful HTTP response does not establish intent or data theft.",
+      "raw": "198.51.100.20 - - [24/Oct/2026:21:29:00 +0000] \"GET /admin HTTP/1.1\" 404 132 \"-\" \"curl/8.0\"",
+      "fields": {
+        "host": "FS-01",
+        "sourceIp": "198.51.100.20",
+        "action": "GET",
+        "path": "/admin",
+        "status": "404",
+        "bytes": "132"
+      },
+      "provenance": {
+        "filename": "web-access.log",
+        "sha256": "6fa11e6a7f9998fc3192f4ef36a67ec5da47a48b6d2ffb11c24a6b0cd78a123d",
+        "line": 4,
+        "parser": "web-access",
+        "originalTimestamp": "24/Oct/2026:21:29:00 +0000",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 21,
+      "time": "21:29:00"
+    },
+    {
+      "id": "F-5e3f8ddbdf300975-5",
+      "timestamp": "2026-10-24T21:31:00.000Z",
+      "layer": "network",
+      "severity": "low",
+      "source": "gateway01 / syslog",
+      "actor": "kernel",
+      "entity": "gateway01",
+      "title": "kernel: FORWARD SRC=10.14.8.23 DST=203.0.113.77 PROTO=TCP DPT=443 BYTES=50331648",
+      "description": "Parsed syslog message. Missing fields remain unspecified.",
+      "raw": "Oct 24 17:31:00 gateway01 kernel: FORWARD SRC=10.14.8.23 DST=203.0.113.77 PROTO=TCP DPT=443 BYTES=50331648",
+      "fields": {
+        "host": "gateway01",
+        "sourceIp": "10.14.8.23",
+        "destinationIp": "203.0.113.77",
+        "process": "kernel",
+        "action": "event"
+      },
+      "provenance": {
+        "filename": "linux-auth.log",
+        "sha256": "5e3f8ddbdf300975eddfd6f712c6bcc364710a6b451c6b292d0002927c7c3c28",
+        "line": 5,
+        "parser": "syslog",
+        "originalTimestamp": "Oct 24 17:31:00",
+        "timezone": "-04:00",
+        "year": "2026",
+        "clockOffsetSeconds": 0,
+        "assumptions": [
+          "Year 2026 supplied by investigator; review year rollover.",
+          "UTC offset -04:00 supplied by investigator."
+        ]
+      },
+      "minute": 23,
+      "time": "21:31:00"
+    }
+  ],
+  "entities": [
+    {
+      "id": "gateway01",
+      "title": "gateway01",
+      "sub": "EVIDENCE ENTITY",
+      "x": 30,
+      "y": 100
+    },
+    {
+      "id": "WS-23",
+      "title": "WS-23",
+      "sub": "EVIDENCE ENTITY",
+      "x": 220,
+      "y": 100
+    },
+    {
+      "id": "FS-01",
+      "title": "FS-01",
+      "sub": "EVIDENCE ENTITY",
+      "x": 410,
+      "y": 100
+    }
+  ],
+  "links": [
+    {
+      "id": "C-ceba46e06197eee8",
+      "from": "F-5e3f8ddbdf300975-1",
+      "to": "F-f0711cf3d702e276-1",
+      "status": "accepted",
+      "reason": "Candidate: shared IP 198.51.100.20; timestamps 120 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation",
+      "decisionNote": "Showcase hypothesis: the same public IP appears in failures on two systems within two minutes. Different target users and possible shared infrastructure weaken attribution. Obtain firewall/NAT records and validate clocks before linking an actor."
+    },
+    {
+      "id": "C-ba7ab253a6774094",
+      "from": "F-f0711cf3d702e276-2",
+      "to": "F-5e3f8ddbdf300975-2",
+      "status": "proposed",
+      "reason": "Candidate: same account “mchen”; shared IP 10.14.8.23; timestamps 240 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-ba7ab353a6774247",
+      "from": "F-f0711cf3d702e276-2",
+      "to": "F-5e3f8ddbdf300975-3",
+      "status": "proposed",
+      "reason": "Candidate: same account “mchen”; timestamps 241 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-9644fb4a8a9a584e",
+      "from": "F-6fa11e6a7f9998fc-1",
+      "to": "F-f0711cf3d702e276-4",
+      "status": "proposed",
+      "reason": "Candidate: same account “mchen”; timestamps 64 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-fffcdb7c8d000f7e",
+      "from": "F-6fa11e6a7f9998fc-1",
+      "to": "F-5e3f8ddbdf300975-5",
+      "status": "proposed",
+      "reason": "Candidate: shared IP 10.14.8.23; timestamps 300 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-52398b04f6d315e5",
+      "from": "F-6fa11e6a7f9998fc-2",
+      "to": "F-f0711cf3d702e276-4",
+      "status": "proposed",
+      "reason": "Candidate: same account “mchen”; timestamps 2 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-198a04992531d119",
+      "from": "F-6fa11e6a7f9998fc-2",
+      "to": "F-5e3f8ddbdf300975-5",
+      "status": "proposed",
+      "reason": "Candidate: shared IP 10.14.8.23; timestamps 238 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    }
+  ],
+  "notes": {
+    "F-5e3f8ddbdf300975-1": "Showcase note: shared IP and chronological proximity justify checking both records. They do not establish a common actor. Preserve source files, verify NAT mappings, and test clock assumptions."
+  }
+}

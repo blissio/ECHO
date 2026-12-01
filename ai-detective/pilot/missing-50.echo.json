@@ -1,0 +1,1811 @@
+{
+  "schemaVersion": 1,
+  "case": {
+    "id": "pilot-missing-50",
+    "title": "Synthetic pilot missing-50",
+    "description": "Synthetic demonstration. Intent labels are withheld from the model.",
+    "fictional": true
+  },
+  "timeline": {
+    "start": "2026-10-24T21:00:00.000Z",
+    "end": "2026-10-24T21:08:00.000Z"
+  },
+  "events": [
+    {
+      "id": "F-290256c6089850f2-1",
+      "timestamp": "2026-10-24T21:00:11.000Z",
+      "layer": "system",
+      "severity": "low",
+      "source": "gateway-1 / syslog",
+      "actor": "user1",
+      "entity": "gateway-1",
+      "title": "sshd[1234]: Accepted publickey for user1 from 10.20.0.20 port 52010 ssh2",
+      "description": "Parsed syslog message. Missing fields remain unspecified.",
+      "raw": "2026-10-24T21:00:11.000Z gateway-1 sshd[1234]: Accepted publickey for user1 from 10.20.0.20 port 52010 ssh2",
+      "fields": {
+        "host": "gateway-1",
+        "user": "user1",
+        "sourceIp": "10.20.0.20",
+        "process": "sshd",
+        "action": "logon_success"
+      },
+      "provenance": {
+        "filename": "linux-auth.log",
+        "sha256": "290256c6089850f25fbba79db3af4c41dbacf954ff5812616ef9559ec46ce2ee",
+        "line": 1,
+        "parser": "syslog",
+        "originalTimestamp": "2026-10-24T21:00:11.000Z",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 0.18333333333333332,
+      "time": "21:00:11"
+    },
+    {
+      "id": "F-0bfea3109bba4296-8",
+      "timestamp": "2026-10-24T21:00:21.000Z",
+      "layer": "system",
+      "severity": "low",
+      "source": "Endpoint telemetry",
+      "actor": "svc_admin",
+      "entity": "WS-1",
+      "title": "Process started by authenticated account",
+      "description": "Fields extracted from a structured source record.",
+      "raw": "{\"@timestamp\":\"2026-10-24T21:00:21.000Z\",\"host\":{\"name\":\"WS-1\"},\"user\":{\"name\":\"svc_admin\"},\"process\":{\"name\":\"powershell.exe\"},\"session\":{\"id\":\"noise16\"},\"message\":\"Process started by authenticated account\",\"source\":\"Endpoint telemetry\"}",
+      "fields": {
+        "host": "WS-1",
+        "user": "svc_admin",
+        "process": "powershell.exe",
+        "sessionId": "noise16"
+      },
+      "provenance": {
+        "filename": "endpoint.jsonl",
+        "sha256": "0bfea3109bba429661ce7eccc7a62d60e92c502a7f81b45603c5d4b739f11437",
+        "line": 8,
+        "parser": "json",
+        "originalTimestamp": "2026-10-24T21:00:21.000Z",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 0.35,
+      "time": "21:00:21"
+    },
+    {
+      "id": "F-1c74951e5f44fe41-9",
+      "timestamp": "2026-10-24T21:00:41.000Z",
+      "layer": "network",
+      "severity": "low",
+      "source": "WEB-01 / HTTP access",
+      "actor": "visitor23",
+      "entity": "WEB-01",
+      "title": "HTTP 200 · GET /records/export HTTP/1.1",
+      "description": "Access-log request. A successful HTTP response does not establish intent or data theft.",
+      "raw": "198.51.100.10 - visitor23 [24/Oct/2026:21:00:41 +0000] \"GET /records/export HTTP/1.1\" 200 2048 \"-\" \"SyntheticClient/1.0\"",
+      "fields": {
+        "host": "WEB-01",
+        "user": "visitor23",
+        "sourceIp": "198.51.100.10",
+        "action": "GET",
+        "path": "/records/export",
+        "status": "200",
+        "bytes": "2048"
+      },
+      "provenance": {
+        "filename": "web-access.log",
+        "sha256": "1c74951e5f44fe41120b00bb211664729da7f6a48491ae8621bfec6ddecc9bba",
+        "line": 9,
+        "parser": "web-access",
+        "originalTimestamp": "24/Oct/2026:21:00:41 +0000",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 0.6833333333333333,
+      "time": "21:00:41"
+    },
+    {
+      "id": "F-1c74951e5f44fe41-8",
+      "timestamp": "2026-10-24T21:01:05.000Z",
+      "layer": "network",
+      "severity": "low",
+      "source": "WEB-01 / HTTP access",
+      "actor": "visitor11",
+      "entity": "WEB-01",
+      "title": "HTTP 200 · GET /records/export HTTP/1.1",
+      "description": "Access-log request. A successful HTTP response does not establish intent or data theft.",
+      "raw": "198.51.100.10 - visitor11 [24/Oct/2026:21:01:05 +0000] \"GET /records/export HTTP/1.1\" 200 2048 \"-\" \"SyntheticClient/1.0\"",
+      "fields": {
+        "host": "WEB-01",
+        "user": "visitor11",
+        "sourceIp": "198.51.100.10",
+        "action": "GET",
+        "path": "/records/export",
+        "status": "200",
+        "bytes": "2048"
+      },
+      "provenance": {
+        "filename": "web-access.log",
+        "sha256": "1c74951e5f44fe41120b00bb211664729da7f6a48491ae8621bfec6ddecc9bba",
+        "line": 8,
+        "parser": "web-access",
+        "originalTimestamp": "24/Oct/2026:21:01:05 +0000",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 1.0833333333333333,
+      "time": "21:01:05"
+    },
+    {
+      "id": "F-daba703e84cf09bc-1",
+      "timestamp": "2026-10-24T21:01:23.000Z",
+      "layer": "system",
+      "severity": "low",
+      "source": "WS-3 / Security",
+      "actor": "svc_admin",
+      "entity": "WS-3",
+      "title": "Successful logon (4624)",
+      "description": "Parsed Windows source record. Interpret the event fields in context.",
+      "raw": "<Event><System><EventID>4624</EventID><TimeCreated SystemTime=\"2026-10-24T21:01:23.000Z\"/><Channel>Security</Channel><Computer>WS-3</Computer></System><EventData><Data Name=\"TargetUserName\">svc_admin</Data><Data Name=\"IpAddress\">10.20.0.22</Data><Data Name=\"TargetLogonId\">0x66</Data><Data Name=\"NewProcessName\">powershell.exe</Data></EventData></Event>",
+      "fields": {
+        "host": "WS-3",
+        "user": "svc_admin",
+        "sourceIp": "10.20.0.22",
+        "process": "powershell.exe",
+        "sessionId": "0x66",
+        "action": "logon_success",
+        "eventCode": "4624"
+      },
+      "provenance": {
+        "filename": "windows-security.xml",
+        "sha256": "daba703e84cf09bc1a0efab29e2f496d13b4f174d4163b7e94f9bd77dd933c99",
+        "line": 2,
+        "parser": "windows-xml",
+        "originalTimestamp": "2026-10-24T21:01:23.000Z",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 1.3833333333333333,
+      "time": "21:01:23"
+    },
+    {
+      "id": "F-290256c6089850f2-2",
+      "timestamp": "2026-10-24T21:01:31.000Z",
+      "layer": "system",
+      "severity": "low",
+      "source": "gateway-1 / syslog",
+      "actor": "svc_admin",
+      "entity": "gateway-1",
+      "title": "sshd[1234]: Accepted publickey for svc_admin from 10.20.0.22 port 52010 ssh2",
+      "description": "Parsed syslog message. Missing fields remain unspecified.",
+      "raw": "2026-10-24T21:01:31.000Z gateway-1 sshd[1234]: Accepted publickey for svc_admin from 10.20.0.22 port 52010 ssh2",
+      "fields": {
+        "host": "gateway-1",
+        "user": "svc_admin",
+        "sourceIp": "10.20.0.22",
+        "process": "sshd",
+        "action": "logon_success"
+      },
+      "provenance": {
+        "filename": "linux-auth.log",
+        "sha256": "290256c6089850f25fbba79db3af4c41dbacf954ff5812616ef9559ec46ce2ee",
+        "line": 2,
+        "parser": "syslog",
+        "originalTimestamp": "2026-10-24T21:01:31.000Z",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 1.5166666666666666,
+      "time": "21:01:31"
+    },
+    {
+      "id": "F-1c74951e5f44fe41-1",
+      "timestamp": "2026-10-24T21:01:40.000Z",
+      "layer": "network",
+      "severity": "low",
+      "source": "WEB-01 / HTTP access",
+      "actor": "svc_admin",
+      "entity": "WEB-01",
+      "title": "HTTP 200 · GET /records/export HTTP/1.1",
+      "description": "Access-log request. A successful HTTP response does not establish intent or data theft.",
+      "raw": "198.51.100.10 - svc_admin [24/Oct/2026:21:01:40 +0000] \"GET /records/export HTTP/1.1\" 200 2048 \"-\" \"SyntheticClient/1.0\"",
+      "fields": {
+        "host": "WEB-01",
+        "user": "svc_admin",
+        "sourceIp": "198.51.100.10",
+        "action": "GET",
+        "path": "/records/export",
+        "status": "200",
+        "bytes": "2048"
+      },
+      "provenance": {
+        "filename": "web-access.log",
+        "sha256": "1c74951e5f44fe41120b00bb211664729da7f6a48491ae8621bfec6ddecc9bba",
+        "line": 1,
+        "parser": "web-access",
+        "originalTimestamp": "24/Oct/2026:21:01:40 +0000",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 1.6666666666666667,
+      "time": "21:01:40"
+    },
+    {
+      "id": "F-1c74951e5f44fe41-7",
+      "timestamp": "2026-10-24T21:02:00.000Z",
+      "layer": "network",
+      "severity": "low",
+      "source": "WEB-01 / HTTP access",
+      "actor": "svc_admin",
+      "entity": "WEB-01",
+      "title": "HTTP 200 · GET /records/export HTTP/1.1",
+      "description": "Access-log request. A successful HTTP response does not establish intent or data theft.",
+      "raw": "198.51.100.10 - svc_admin [24/Oct/2026:21:02:00 +0000] \"GET /records/export HTTP/1.1\" 200 2048 \"-\" \"SyntheticClient/1.0\"",
+      "fields": {
+        "host": "WEB-01",
+        "user": "svc_admin",
+        "sourceIp": "198.51.100.10",
+        "action": "GET",
+        "path": "/records/export",
+        "status": "200",
+        "bytes": "2048"
+      },
+      "provenance": {
+        "filename": "web-access.log",
+        "sha256": "1c74951e5f44fe41120b00bb211664729da7f6a48491ae8621bfec6ddecc9bba",
+        "line": 7,
+        "parser": "web-access",
+        "originalTimestamp": "24/Oct/2026:21:02:00 +0000",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 2,
+      "time": "21:02:00"
+    },
+    {
+      "id": "F-daba703e84cf09bc-2",
+      "timestamp": "2026-10-24T21:02:04.000Z",
+      "layer": "system",
+      "severity": "low",
+      "source": "WS-1 / Security",
+      "actor": "user4",
+      "entity": "WS-1",
+      "title": "Successful logon (4624)",
+      "description": "Parsed Windows source record. Interpret the event fields in context.",
+      "raw": "<Event><System><EventID>4624</EventID><TimeCreated SystemTime=\"2026-10-24T21:02:04.000Z\"/><Channel>Security</Channel><Computer>WS-1</Computer></System><EventData><Data Name=\"TargetUserName\">user4</Data><Data Name=\"IpAddress\">10.20.0.23</Data><Data Name=\"TargetLogonId\">0x67</Data><Data Name=\"NewProcessName\">powershell.exe</Data></EventData></Event>",
+      "fields": {
+        "host": "WS-1",
+        "user": "user4",
+        "sourceIp": "10.20.0.23",
+        "process": "powershell.exe",
+        "sessionId": "0x67",
+        "action": "logon_success",
+        "eventCode": "4624"
+      },
+      "provenance": {
+        "filename": "windows-security.xml",
+        "sha256": "daba703e84cf09bc1a0efab29e2f496d13b4f174d4163b7e94f9bd77dd933c99",
+        "line": 3,
+        "parser": "windows-xml",
+        "originalTimestamp": "2026-10-24T21:02:04.000Z",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 2.066666666666667,
+      "time": "21:02:04"
+    },
+    {
+      "id": "F-290256c6089850f2-7",
+      "timestamp": "2026-10-24T21:02:08.000Z",
+      "layer": "system",
+      "severity": "low",
+      "source": "gateway-1 / syslog",
+      "actor": "visitor14",
+      "entity": "gateway-1",
+      "title": "sshd[1234]: Accepted publickey for visitor14 from 198.51.100.11 port 52010 ssh2",
+      "description": "Parsed syslog message. Missing fields remain unspecified.",
+      "raw": "2026-10-24T21:02:08.000Z gateway-1 sshd[1234]: Accepted publickey for visitor14 from 198.51.100.11 port 52010 ssh2",
+      "fields": {
+        "host": "gateway-1",
+        "user": "visitor14",
+        "sourceIp": "198.51.100.11",
+        "process": "sshd",
+        "action": "logon_success"
+      },
+      "provenance": {
+        "filename": "linux-auth.log",
+        "sha256": "290256c6089850f25fbba79db3af4c41dbacf954ff5812616ef9559ec46ce2ee",
+        "line": 7,
+        "parser": "syslog",
+        "originalTimestamp": "2026-10-24T21:02:08.000Z",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 2.1333333333333333,
+      "time": "21:02:08"
+    },
+    {
+      "id": "F-290256c6089850f2-3",
+      "timestamp": "2026-10-24T21:02:13.000Z",
+      "layer": "system",
+      "severity": "low",
+      "source": "gateway-2 / syslog",
+      "actor": "user4",
+      "entity": "gateway-2",
+      "title": "sshd[1234]: Accepted publickey for user4 from 10.20.0.23 port 52010 ssh2",
+      "description": "Parsed syslog message. Missing fields remain unspecified.",
+      "raw": "2026-10-24T21:02:13.000Z gateway-2 sshd[1234]: Accepted publickey for user4 from 10.20.0.23 port 52010 ssh2",
+      "fields": {
+        "host": "gateway-2",
+        "user": "user4",
+        "sourceIp": "10.20.0.23",
+        "process": "sshd",
+        "action": "logon_success"
+      },
+      "provenance": {
+        "filename": "linux-auth.log",
+        "sha256": "290256c6089850f25fbba79db3af4c41dbacf954ff5812616ef9559ec46ce2ee",
+        "line": 3,
+        "parser": "syslog",
+        "originalTimestamp": "2026-10-24T21:02:13.000Z",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 2.216666666666667,
+      "time": "21:02:13"
+    },
+    {
+      "id": "F-daba703e84cf09bc-6",
+      "timestamp": "2026-10-24T21:02:20.000Z",
+      "layer": "system",
+      "severity": "low",
+      "source": "WS-3 / Security",
+      "actor": "visitor9",
+      "entity": "WS-3",
+      "title": "Successful logon (4624)",
+      "description": "Parsed Windows source record. Interpret the event fields in context.",
+      "raw": "<Event><System><EventID>4624</EventID><TimeCreated SystemTime=\"2026-10-24T21:02:20.000Z\"/><Channel>Security</Channel><Computer>WS-3</Computer></System><EventData><Data Name=\"TargetUserName\">visitor9</Data><Data Name=\"IpAddress\">198.51.100.10</Data><Data Name=\"TargetLogonId\">noise9</Data><Data Name=\"NewProcessName\">sshd</Data></EventData></Event>",
+      "fields": {
+        "host": "WS-3",
+        "user": "visitor9",
+        "sourceIp": "198.51.100.10",
+        "process": "sshd",
+        "sessionId": "noise9",
+        "action": "logon_success",
+        "eventCode": "4624"
+      },
+      "provenance": {
+        "filename": "windows-security.xml",
+        "sha256": "daba703e84cf09bc1a0efab29e2f496d13b4f174d4163b7e94f9bd77dd933c99",
+        "line": 7,
+        "parser": "windows-xml",
+        "originalTimestamp": "2026-10-24T21:02:20.000Z",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 2.3333333333333335,
+      "time": "21:02:20"
+    },
+    {
+      "id": "F-1c74951e5f44fe41-2",
+      "timestamp": "2026-10-24T21:02:21.000Z",
+      "layer": "network",
+      "severity": "low",
+      "source": "WEB-01 / HTTP access",
+      "actor": "user4",
+      "entity": "WEB-01",
+      "title": "HTTP 200 · GET /records/export HTTP/1.1",
+      "description": "Access-log request. A successful HTTP response does not establish intent or data theft.",
+      "raw": "10.20.0.23 - user4 [24/Oct/2026:21:02:21 +0000] \"GET /records/export HTTP/1.1\" 200 2048 \"-\" \"SyntheticClient/1.0\"",
+      "fields": {
+        "host": "WEB-01",
+        "user": "user4",
+        "sourceIp": "10.20.0.23",
+        "action": "GET",
+        "path": "/records/export",
+        "status": "200",
+        "bytes": "2048"
+      },
+      "provenance": {
+        "filename": "web-access.log",
+        "sha256": "1c74951e5f44fe41120b00bb211664729da7f6a48491ae8621bfec6ddecc9bba",
+        "line": 2,
+        "parser": "web-access",
+        "originalTimestamp": "24/Oct/2026:21:02:21 +0000",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 2.35,
+      "time": "21:02:21"
+    },
+    {
+      "id": "F-0bfea3109bba4296-1",
+      "timestamp": "2026-10-24T21:02:30.000Z",
+      "layer": "system",
+      "severity": "low",
+      "source": "Endpoint telemetry",
+      "actor": "user4",
+      "entity": "WS-1",
+      "title": "Process started by authenticated account",
+      "description": "Fields extracted from a structured source record.",
+      "raw": "{\"@timestamp\":\"2026-10-24T21:02:30.000Z\",\"host\":{\"name\":\"WS-1\"},\"user\":{\"name\":\"user4\"},\"process\":{\"name\":\"powershell.exe\"},\"session\":{\"id\":\"0x67\"},\"message\":\"Process started by authenticated account\",\"source\":\"Endpoint telemetry\"}",
+      "fields": {
+        "host": "WS-1",
+        "user": "user4",
+        "process": "powershell.exe",
+        "sessionId": "0x67"
+      },
+      "provenance": {
+        "filename": "endpoint.jsonl",
+        "sha256": "0bfea3109bba429661ce7eccc7a62d60e92c502a7f81b45603c5d4b739f11437",
+        "line": 1,
+        "parser": "json",
+        "originalTimestamp": "2026-10-24T21:02:30.000Z",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 2.5,
+      "time": "21:02:30"
+    },
+    {
+      "id": "F-0bfea3109bba4296-6",
+      "timestamp": "2026-10-24T21:02:33.000Z",
+      "layer": "system",
+      "severity": "low",
+      "source": "Endpoint telemetry",
+      "actor": "svc_admin",
+      "entity": "WS-1",
+      "title": "Process started by authenticated account",
+      "description": "Fields extracted from a structured source record.",
+      "raw": "{\"@timestamp\":\"2026-10-24T21:02:33.000Z\",\"host\":{\"name\":\"WS-1\"},\"user\":{\"name\":\"svc_admin\"},\"process\":{\"name\":\"powershell.exe\"},\"session\":{\"id\":\"noise4\"},\"message\":\"Process started by authenticated account\",\"source\":\"Endpoint telemetry\"}",
+      "fields": {
+        "host": "WS-1",
+        "user": "svc_admin",
+        "process": "powershell.exe",
+        "sessionId": "noise4"
+      },
+      "provenance": {
+        "filename": "endpoint.jsonl",
+        "sha256": "0bfea3109bba429661ce7eccc7a62d60e92c502a7f81b45603c5d4b739f11437",
+        "line": 6,
+        "parser": "json",
+        "originalTimestamp": "2026-10-24T21:02:33.000Z",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 2.55,
+      "time": "21:02:33"
+    },
+    {
+      "id": "F-1c74951e5f44fe41-3",
+      "timestamp": "2026-10-24T21:03:00.000Z",
+      "layer": "network",
+      "severity": "low",
+      "source": "WEB-01 / HTTP access",
+      "actor": "user5",
+      "entity": "WEB-01",
+      "title": "HTTP 200 · GET /records/export HTTP/1.1",
+      "description": "Access-log request. A successful HTTP response does not establish intent or data theft.",
+      "raw": "198.51.100.10 - user5 [24/Oct/2026:21:03:00 +0000] \"GET /records/export HTTP/1.1\" 200 2048 \"-\" \"SyntheticClient/1.0\"",
+      "fields": {
+        "host": "WEB-01",
+        "user": "user5",
+        "sourceIp": "198.51.100.10",
+        "action": "GET",
+        "path": "/records/export",
+        "status": "200",
+        "bytes": "2048"
+      },
+      "provenance": {
+        "filename": "web-access.log",
+        "sha256": "1c74951e5f44fe41120b00bb211664729da7f6a48491ae8621bfec6ddecc9bba",
+        "line": 3,
+        "parser": "web-access",
+        "originalTimestamp": "24/Oct/2026:21:03:00 +0000",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 3,
+      "time": "21:03:00"
+    },
+    {
+      "id": "F-0bfea3109bba4296-2",
+      "timestamp": "2026-10-24T21:03:05.000Z",
+      "layer": "system",
+      "severity": "low",
+      "source": "Endpoint telemetry",
+      "actor": "user5",
+      "entity": "WS-2",
+      "title": "Process started by authenticated account",
+      "description": "Fields extracted from a structured source record.",
+      "raw": "{\"@timestamp\":\"2026-10-24T21:03:05.000Z\",\"host\":{\"name\":\"WS-2\"},\"user\":{\"name\":\"user5\"},\"process\":{\"name\":\"powershell.exe\"},\"session\":{\"id\":\"0x68\"},\"message\":\"Process started by authenticated account\",\"source\":\"Endpoint telemetry\"}",
+      "fields": {
+        "host": "WS-2",
+        "user": "user5",
+        "process": "powershell.exe",
+        "sessionId": "0x68"
+      },
+      "provenance": {
+        "filename": "endpoint.jsonl",
+        "sha256": "0bfea3109bba429661ce7eccc7a62d60e92c502a7f81b45603c5d4b739f11437",
+        "line": 2,
+        "parser": "json",
+        "originalTimestamp": "2026-10-24T21:03:05.000Z",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 3.0833333333333335,
+      "time": "21:03:05"
+    },
+    {
+      "id": "F-0bfea3109bba4296-9",
+      "timestamp": "2026-10-24T21:03:53.000Z",
+      "layer": "system",
+      "severity": "low",
+      "source": "Endpoint telemetry",
+      "actor": "visitor20",
+      "entity": "WS-2",
+      "title": "Process started by authenticated account",
+      "description": "Fields extracted from a structured source record.",
+      "raw": "{\"@timestamp\":\"2026-10-24T21:03:53.000Z\",\"host\":{\"name\":\"WS-2\"},\"user\":{\"name\":\"visitor20\"},\"process\":{\"name\":\"powershell.exe\"},\"session\":{\"id\":\"noise20\"},\"message\":\"Process started by authenticated account\",\"source\":\"Endpoint telemetry\"}",
+      "fields": {
+        "host": "WS-2",
+        "user": "visitor20",
+        "process": "powershell.exe",
+        "sessionId": "noise20"
+      },
+      "provenance": {
+        "filename": "endpoint.jsonl",
+        "sha256": "0bfea3109bba429661ce7eccc7a62d60e92c502a7f81b45603c5d4b739f11437",
+        "line": 9,
+        "parser": "json",
+        "originalTimestamp": "2026-10-24T21:03:53.000Z",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 3.8833333333333333,
+      "time": "21:03:53"
+    },
+    {
+      "id": "F-290256c6089850f2-4",
+      "timestamp": "2026-10-24T21:04:00.000Z",
+      "layer": "system",
+      "severity": "low",
+      "source": "gateway-1 / syslog",
+      "actor": "svc_admin",
+      "entity": "gateway-1",
+      "title": "sshd[1234]: Accepted publickey for svc_admin from 10.20.0.26 port 52010 ssh2",
+      "description": "Parsed syslog message. Missing fields remain unspecified.",
+      "raw": "2026-10-24T21:04:00.000Z gateway-1 sshd[1234]: Accepted publickey for svc_admin from 10.20.0.26 port 52010 ssh2",
+      "fields": {
+        "host": "gateway-1",
+        "user": "svc_admin",
+        "sourceIp": "10.20.0.26",
+        "process": "sshd",
+        "action": "logon_success"
+      },
+      "provenance": {
+        "filename": "linux-auth.log",
+        "sha256": "290256c6089850f25fbba79db3af4c41dbacf954ff5812616ef9559ec46ce2ee",
+        "line": 4,
+        "parser": "syslog",
+        "originalTimestamp": "2026-10-24T21:04:00.000Z",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 4,
+      "time": "21:04:00"
+    },
+    {
+      "id": "F-1c74951e5f44fe41-4",
+      "timestamp": "2026-10-24T21:04:05.000Z",
+      "layer": "network",
+      "severity": "low",
+      "source": "WEB-01 / HTTP access",
+      "actor": "svc_admin",
+      "entity": "WEB-01",
+      "title": "HTTP 200 · GET /records/export HTTP/1.1",
+      "description": "Access-log request. A successful HTTP response does not establish intent or data theft.",
+      "raw": "10.20.0.26 - svc_admin [24/Oct/2026:21:04:05 +0000] \"GET /records/export HTTP/1.1\" 200 2048 \"-\" \"SyntheticClient/1.0\"",
+      "fields": {
+        "host": "WEB-01",
+        "user": "svc_admin",
+        "sourceIp": "10.20.0.26",
+        "action": "GET",
+        "path": "/records/export",
+        "status": "200",
+        "bytes": "2048"
+      },
+      "provenance": {
+        "filename": "web-access.log",
+        "sha256": "1c74951e5f44fe41120b00bb211664729da7f6a48491ae8621bfec6ddecc9bba",
+        "line": 4,
+        "parser": "web-access",
+        "originalTimestamp": "24/Oct/2026:21:04:05 +0000",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 4.083333333333333,
+      "time": "21:04:05"
+    },
+    {
+      "id": "F-0bfea3109bba4296-3",
+      "timestamp": "2026-10-24T21:04:13.000Z",
+      "layer": "system",
+      "severity": "low",
+      "source": "Endpoint telemetry",
+      "actor": "svc_admin",
+      "entity": "WS-1",
+      "title": "Process started by authenticated account",
+      "description": "Fields extracted from a structured source record.",
+      "raw": "{\"@timestamp\":\"2026-10-24T21:04:13.000Z\",\"host\":{\"name\":\"WS-1\"},\"user\":{\"name\":\"svc_admin\"},\"process\":{\"name\":\"powershell.exe\"},\"session\":{\"id\":\"0x6a\"},\"message\":\"Process started by authenticated account\",\"source\":\"Endpoint telemetry\"}",
+      "fields": {
+        "host": "WS-1",
+        "user": "svc_admin",
+        "process": "powershell.exe",
+        "sessionId": "0x6a"
+      },
+      "provenance": {
+        "filename": "endpoint.jsonl",
+        "sha256": "0bfea3109bba429661ce7eccc7a62d60e92c502a7f81b45603c5d4b739f11437",
+        "line": 3,
+        "parser": "json",
+        "originalTimestamp": "2026-10-24T21:04:13.000Z",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 4.216666666666667,
+      "time": "21:04:13"
+    },
+    {
+      "id": "F-daba703e84cf09bc-3",
+      "timestamp": "2026-10-24T21:04:36.000Z",
+      "layer": "system",
+      "severity": "low",
+      "source": "WS-2 / Security",
+      "actor": "svc_admin",
+      "entity": "WS-2",
+      "title": "Successful logon (4624)",
+      "description": "Parsed Windows source record. Interpret the event fields in context.",
+      "raw": "<Event><System><EventID>4624</EventID><TimeCreated SystemTime=\"2026-10-24T21:04:36.000Z\"/><Channel>Security</Channel><Computer>WS-2</Computer></System><EventData><Data Name=\"TargetUserName\">svc_admin</Data><Data Name=\"IpAddress\">10.20.0.27</Data><Data Name=\"TargetLogonId\">0x6b</Data><Data Name=\"NewProcessName\">powershell.exe</Data></EventData></Event>",
+      "fields": {
+        "host": "WS-2",
+        "user": "svc_admin",
+        "sourceIp": "10.20.0.27",
+        "process": "powershell.exe",
+        "sessionId": "0x6b",
+        "action": "logon_success",
+        "eventCode": "4624"
+      },
+      "provenance": {
+        "filename": "windows-security.xml",
+        "sha256": "daba703e84cf09bc1a0efab29e2f496d13b4f174d4163b7e94f9bd77dd933c99",
+        "line": 4,
+        "parser": "windows-xml",
+        "originalTimestamp": "2026-10-24T21:04:36.000Z",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 4.6,
+      "time": "21:04:36"
+    },
+    {
+      "id": "F-1c74951e5f44fe41-5",
+      "timestamp": "2026-10-24T21:04:53.000Z",
+      "layer": "network",
+      "severity": "low",
+      "source": "WEB-01 / HTTP access",
+      "actor": "svc_admin",
+      "entity": "WEB-01",
+      "title": "HTTP 200 · GET /records/export HTTP/1.1",
+      "description": "Access-log request. A successful HTTP response does not establish intent or data theft.",
+      "raw": "198.51.100.11 - svc_admin [24/Oct/2026:21:04:53 +0000] \"GET /records/export HTTP/1.1\" 200 2048 \"-\" \"SyntheticClient/1.0\"",
+      "fields": {
+        "host": "WEB-01",
+        "user": "svc_admin",
+        "sourceIp": "198.51.100.11",
+        "action": "GET",
+        "path": "/records/export",
+        "status": "200",
+        "bytes": "2048"
+      },
+      "provenance": {
+        "filename": "web-access.log",
+        "sha256": "1c74951e5f44fe41120b00bb211664729da7f6a48491ae8621bfec6ddecc9bba",
+        "line": 5,
+        "parser": "web-access",
+        "originalTimestamp": "24/Oct/2026:21:04:53 +0000",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 4.883333333333334,
+      "time": "21:04:53"
+    },
+    {
+      "id": "F-0bfea3109bba4296-4",
+      "timestamp": "2026-10-24T21:05:00.000Z",
+      "layer": "system",
+      "severity": "low",
+      "source": "Endpoint telemetry",
+      "actor": "svc_admin",
+      "entity": "WS-2",
+      "title": "Process started by authenticated account",
+      "description": "Fields extracted from a structured source record.",
+      "raw": "{\"@timestamp\":\"2026-10-24T21:05:00.000Z\",\"host\":{\"name\":\"WS-2\"},\"user\":{\"name\":\"svc_admin\"},\"process\":{\"name\":\"powershell.exe\"},\"session\":{\"id\":\"0x6b\"},\"message\":\"Process started by authenticated account\",\"source\":\"Endpoint telemetry\"}",
+      "fields": {
+        "host": "WS-2",
+        "user": "svc_admin",
+        "process": "powershell.exe",
+        "sessionId": "0x6b"
+      },
+      "provenance": {
+        "filename": "endpoint.jsonl",
+        "sha256": "0bfea3109bba429661ce7eccc7a62d60e92c502a7f81b45603c5d4b739f11437",
+        "line": 4,
+        "parser": "json",
+        "originalTimestamp": "2026-10-24T21:05:00.000Z",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 5,
+      "time": "21:05:00"
+    },
+    {
+      "id": "F-daba703e84cf09bc-4",
+      "timestamp": "2026-10-24T21:05:09.000Z",
+      "layer": "system",
+      "severity": "low",
+      "source": "WS-3 / Security",
+      "actor": "user9",
+      "entity": "WS-3",
+      "title": "Successful logon (4624)",
+      "description": "Parsed Windows source record. Interpret the event fields in context.",
+      "raw": "<Event><System><EventID>4624</EventID><TimeCreated SystemTime=\"2026-10-24T21:05:09.000Z\"/><Channel>Security</Channel><Computer>WS-3</Computer></System><EventData><Data Name=\"TargetUserName\">user9</Data><Data Name=\"IpAddress\">10.20.0.28</Data><Data Name=\"TargetLogonId\">0x6c</Data><Data Name=\"NewProcessName\">powershell.exe</Data></EventData></Event>",
+      "fields": {
+        "host": "WS-3",
+        "user": "user9",
+        "sourceIp": "10.20.0.28",
+        "process": "powershell.exe",
+        "sessionId": "0x6c",
+        "action": "logon_success",
+        "eventCode": "4624"
+      },
+      "provenance": {
+        "filename": "windows-security.xml",
+        "sha256": "daba703e84cf09bc1a0efab29e2f496d13b4f174d4163b7e94f9bd77dd933c99",
+        "line": 5,
+        "parser": "windows-xml",
+        "originalTimestamp": "2026-10-24T21:05:09.000Z",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 5.15,
+      "time": "21:05:09"
+    },
+    {
+      "id": "F-0bfea3109bba4296-7",
+      "timestamp": "2026-10-24T21:05:13.000Z",
+      "layer": "system",
+      "severity": "low",
+      "source": "Endpoint telemetry",
+      "actor": "visitor8",
+      "entity": "WS-2",
+      "title": "Process started by authenticated account",
+      "description": "Fields extracted from a structured source record.",
+      "raw": "{\"@timestamp\":\"2026-10-24T21:05:13.000Z\",\"host\":{\"name\":\"WS-2\"},\"user\":{\"name\":\"visitor8\"},\"process\":{\"name\":\"powershell.exe\"},\"session\":{\"id\":\"noise8\"},\"message\":\"Process started by authenticated account\",\"source\":\"Endpoint telemetry\"}",
+      "fields": {
+        "host": "WS-2",
+        "user": "visitor8",
+        "process": "powershell.exe",
+        "sessionId": "noise8"
+      },
+      "provenance": {
+        "filename": "endpoint.jsonl",
+        "sha256": "0bfea3109bba429661ce7eccc7a62d60e92c502a7f81b45603c5d4b739f11437",
+        "line": 7,
+        "parser": "json",
+        "originalTimestamp": "2026-10-24T21:05:13.000Z",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 5.216666666666667,
+      "time": "21:05:13"
+    },
+    {
+      "id": "F-290256c6089850f2-5",
+      "timestamp": "2026-10-24T21:05:17.000Z",
+      "layer": "system",
+      "severity": "low",
+      "source": "gateway-1 / syslog",
+      "actor": "user9",
+      "entity": "gateway-1",
+      "title": "sshd[1234]: Accepted publickey for user9 from 10.20.0.28 port 52010 ssh2",
+      "description": "Parsed syslog message. Missing fields remain unspecified.",
+      "raw": "2026-10-24T21:05:17.000Z gateway-1 sshd[1234]: Accepted publickey for user9 from 10.20.0.28 port 52010 ssh2",
+      "fields": {
+        "host": "gateway-1",
+        "user": "user9",
+        "sourceIp": "10.20.0.28",
+        "process": "sshd",
+        "action": "logon_success"
+      },
+      "provenance": {
+        "filename": "linux-auth.log",
+        "sha256": "290256c6089850f25fbba79db3af4c41dbacf954ff5812616ef9559ec46ce2ee",
+        "line": 5,
+        "parser": "syslog",
+        "originalTimestamp": "2026-10-24T21:05:17.000Z",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 5.283333333333333,
+      "time": "21:05:17"
+    },
+    {
+      "id": "F-0bfea3109bba4296-5",
+      "timestamp": "2026-10-24T21:06:16.000Z",
+      "layer": "system",
+      "severity": "low",
+      "source": "Endpoint telemetry",
+      "actor": "svc_admin",
+      "entity": "WS-1",
+      "title": "Process started by authenticated account",
+      "description": "Fields extracted from a structured source record.",
+      "raw": "{\"@timestamp\":\"2026-10-24T21:06:16.000Z\",\"host\":{\"name\":\"WS-1\"},\"user\":{\"name\":\"svc_admin\"},\"process\":{\"name\":\"powershell.exe\"},\"session\":{\"id\":\"0x6d\"},\"message\":\"Process started by authenticated account\",\"source\":\"Endpoint telemetry\"}",
+      "fields": {
+        "host": "WS-1",
+        "user": "svc_admin",
+        "process": "powershell.exe",
+        "sessionId": "0x6d"
+      },
+      "provenance": {
+        "filename": "endpoint.jsonl",
+        "sha256": "0bfea3109bba429661ce7eccc7a62d60e92c502a7f81b45603c5d4b739f11437",
+        "line": 5,
+        "parser": "json",
+        "originalTimestamp": "2026-10-24T21:06:16.000Z",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 6.266666666666667,
+      "time": "21:06:16"
+    },
+    {
+      "id": "F-290256c6089850f2-8",
+      "timestamp": "2026-10-24T21:06:34.000Z",
+      "layer": "system",
+      "severity": "low",
+      "source": "gateway-1 / syslog",
+      "actor": "visitor18",
+      "entity": "gateway-1",
+      "title": "sshd[1234]: Accepted publickey for visitor18 from 198.51.100.11 port 52010 ssh2",
+      "description": "Parsed syslog message. Missing fields remain unspecified.",
+      "raw": "2026-10-24T21:06:34.000Z gateway-1 sshd[1234]: Accepted publickey for visitor18 from 198.51.100.11 port 52010 ssh2",
+      "fields": {
+        "host": "gateway-1",
+        "user": "visitor18",
+        "sourceIp": "198.51.100.11",
+        "process": "sshd",
+        "action": "logon_success"
+      },
+      "provenance": {
+        "filename": "linux-auth.log",
+        "sha256": "290256c6089850f25fbba79db3af4c41dbacf954ff5812616ef9559ec46ce2ee",
+        "line": 8,
+        "parser": "syslog",
+        "originalTimestamp": "2026-10-24T21:06:34.000Z",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 6.566666666666666,
+      "time": "21:06:34"
+    },
+    {
+      "id": "F-daba703e84cf09bc-5",
+      "timestamp": "2026-10-24T21:06:44.000Z",
+      "layer": "system",
+      "severity": "low",
+      "source": "WS-2 / Security",
+      "actor": "visitor5",
+      "entity": "WS-2",
+      "title": "Successful logon (4624)",
+      "description": "Parsed Windows source record. Interpret the event fields in context.",
+      "raw": "<Event><System><EventID>4624</EventID><TimeCreated SystemTime=\"2026-10-24T21:06:44.000Z\"/><Channel>Security</Channel><Computer>WS-2</Computer></System><EventData><Data Name=\"TargetUserName\">visitor5</Data><Data Name=\"IpAddress\">198.51.100.10</Data><Data Name=\"TargetLogonId\">noise5</Data><Data Name=\"NewProcessName\">sshd</Data></EventData></Event>",
+      "fields": {
+        "host": "WS-2",
+        "user": "visitor5",
+        "sourceIp": "198.51.100.10",
+        "process": "sshd",
+        "sessionId": "noise5",
+        "action": "logon_success",
+        "eventCode": "4624"
+      },
+      "provenance": {
+        "filename": "windows-security.xml",
+        "sha256": "daba703e84cf09bc1a0efab29e2f496d13b4f174d4163b7e94f9bd77dd933c99",
+        "line": 6,
+        "parser": "windows-xml",
+        "originalTimestamp": "2026-10-24T21:06:44.000Z",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 6.733333333333333,
+      "time": "21:06:44"
+    },
+    {
+      "id": "F-1c74951e5f44fe41-6",
+      "timestamp": "2026-10-24T21:07:01.000Z",
+      "layer": "network",
+      "severity": "low",
+      "source": "WEB-01 / HTTP access",
+      "actor": "visitor3",
+      "entity": "WEB-01",
+      "title": "HTTP 200 · GET /records/export HTTP/1.1",
+      "description": "Access-log request. A successful HTTP response does not establish intent or data theft.",
+      "raw": "198.51.100.10 - visitor3 [24/Oct/2026:21:07:01 +0000] \"GET /records/export HTTP/1.1\" 200 2048 \"-\" \"SyntheticClient/1.0\"",
+      "fields": {
+        "host": "WEB-01",
+        "user": "visitor3",
+        "sourceIp": "198.51.100.10",
+        "action": "GET",
+        "path": "/records/export",
+        "status": "200",
+        "bytes": "2048"
+      },
+      "provenance": {
+        "filename": "web-access.log",
+        "sha256": "1c74951e5f44fe41120b00bb211664729da7f6a48491ae8621bfec6ddecc9bba",
+        "line": 6,
+        "parser": "web-access",
+        "originalTimestamp": "24/Oct/2026:21:07:01 +0000",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 7.016666666666667,
+      "time": "21:07:01"
+    },
+    {
+      "id": "F-290256c6089850f2-6",
+      "timestamp": "2026-10-24T21:07:08.000Z",
+      "layer": "system",
+      "severity": "low",
+      "source": "gateway-1 / syslog",
+      "actor": "visitor6",
+      "entity": "gateway-1",
+      "title": "sshd[1234]: Accepted publickey for visitor6 from 198.51.100.11 port 52010 ssh2",
+      "description": "Parsed syslog message. Missing fields remain unspecified.",
+      "raw": "2026-10-24T21:07:08.000Z gateway-1 sshd[1234]: Accepted publickey for visitor6 from 198.51.100.11 port 52010 ssh2",
+      "fields": {
+        "host": "gateway-1",
+        "user": "visitor6",
+        "sourceIp": "198.51.100.11",
+        "process": "sshd",
+        "action": "logon_success"
+      },
+      "provenance": {
+        "filename": "linux-auth.log",
+        "sha256": "290256c6089850f25fbba79db3af4c41dbacf954ff5812616ef9559ec46ce2ee",
+        "line": 6,
+        "parser": "syslog",
+        "originalTimestamp": "2026-10-24T21:07:08.000Z",
+        "timezone": "",
+        "year": "",
+        "clockOffsetSeconds": 0,
+        "assumptions": []
+      },
+      "minute": 7.133333333333334,
+      "time": "21:07:08"
+    }
+  ],
+  "entities": [
+    {
+      "id": "gateway-1",
+      "title": "gateway-1",
+      "sub": "EVIDENCE ENTITY",
+      "x": 30,
+      "y": 100
+    },
+    {
+      "id": "WS-1",
+      "title": "WS-1",
+      "sub": "EVIDENCE ENTITY",
+      "x": 220,
+      "y": 100
+    },
+    {
+      "id": "WEB-01",
+      "title": "WEB-01",
+      "sub": "EVIDENCE ENTITY",
+      "x": 410,
+      "y": 100
+    },
+    {
+      "id": "WS-3",
+      "title": "WS-3",
+      "sub": "EVIDENCE ENTITY",
+      "x": 600,
+      "y": 100
+    },
+    {
+      "id": "gateway-2",
+      "title": "gateway-2",
+      "sub": "EVIDENCE ENTITY",
+      "x": 30,
+      "y": 215
+    },
+    {
+      "id": "WS-2",
+      "title": "WS-2",
+      "sub": "EVIDENCE ENTITY",
+      "x": 220,
+      "y": 215
+    }
+  ],
+  "links": [
+    {
+      "id": "C-dfa1c3295f715cdf",
+      "from": "F-0bfea3109bba4296-8",
+      "to": "F-daba703e84cf09bc-1",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 62 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-ae3f27d970085c43",
+      "from": "F-0bfea3109bba4296-8",
+      "to": "F-290256c6089850f2-2",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 70 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-84ced550f2bd0f5",
+      "from": "F-0bfea3109bba4296-8",
+      "to": "F-1c74951e5f44fe41-1",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 79 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-84ce7550f2bc6c3",
+      "from": "F-0bfea3109bba4296-8",
+      "to": "F-1c74951e5f44fe41-7",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 99 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-dfa1c4295f715e92",
+      "from": "F-0bfea3109bba4296-8",
+      "to": "F-daba703e84cf09bc-2",
+      "status": "proposed",
+      "reason": "Candidate: same process name on WS-1; timestamps 103 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-ae3f2dd970086675",
+      "from": "F-0bfea3109bba4296-8",
+      "to": "F-290256c6089850f2-4",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 219 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-84ce8550f2bc876",
+      "from": "F-0bfea3109bba4296-8",
+      "to": "F-1c74951e5f44fe41-4",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 224 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-dfa1c5295f716045",
+      "from": "F-0bfea3109bba4296-8",
+      "to": "F-daba703e84cf09bc-3",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 255 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-84ce9550f2bca29",
+      "from": "F-0bfea3109bba4296-8",
+      "to": "F-1c74951e5f44fe41-5",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 272 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-72144b1c587960c6",
+      "from": "F-1c74951e5f44fe41-9",
+      "to": "F-daba703e84cf09bc-6",
+      "status": "proposed",
+      "reason": "Candidate: shared IP 198.51.100.10; timestamps 99 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-8fdca1440c07682b",
+      "from": "F-1c74951e5f44fe41-8",
+      "to": "F-daba703e84cf09bc-6",
+      "status": "proposed",
+      "reason": "Candidate: shared IP 198.51.100.10; timestamps 75 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-396403d3d7c635fd",
+      "from": "F-daba703e84cf09bc-1",
+      "to": "F-290256c6089850f2-2",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; shared IP 10.20.0.22; timestamps 8 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-ec681aac9febe2af",
+      "from": "F-daba703e84cf09bc-1",
+      "to": "F-1c74951e5f44fe41-1",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 17 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-ec6818ac9febdf49",
+      "from": "F-daba703e84cf09bc-1",
+      "to": "F-1c74951e5f44fe41-7",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 37 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-d5d819d284d18d6d",
+      "from": "F-daba703e84cf09bc-1",
+      "to": "F-0bfea3109bba4296-6",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 70 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-3963fdd3d7c62bcb",
+      "from": "F-daba703e84cf09bc-1",
+      "to": "F-290256c6089850f2-4",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 157 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-ec6815ac9febda30",
+      "from": "F-daba703e84cf09bc-1",
+      "to": "F-1c74951e5f44fe41-4",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 162 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-d5d814d284d184ee",
+      "from": "F-daba703e84cf09bc-1",
+      "to": "F-0bfea3109bba4296-3",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 170 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-ec6816ac9febdbe3",
+      "from": "F-daba703e84cf09bc-1",
+      "to": "F-1c74951e5f44fe41-5",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 210 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-d5d817d284d18a07",
+      "from": "F-daba703e84cf09bc-1",
+      "to": "F-0bfea3109bba4296-4",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 217 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-d5d816d284d18854",
+      "from": "F-daba703e84cf09bc-1",
+      "to": "F-0bfea3109bba4296-5",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 293 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-1c7d7dae11bf7a93",
+      "from": "F-290256c6089850f2-2",
+      "to": "F-1c74951e5f44fe41-1",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 9 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-1c7d83ae11bf84c5",
+      "from": "F-290256c6089850f2-2",
+      "to": "F-1c74951e5f44fe41-7",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 29 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-62322ed38381ed91",
+      "from": "F-290256c6089850f2-2",
+      "to": "F-0bfea3109bba4296-6",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 62 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-1c7d80ae11bf7fac",
+      "from": "F-290256c6089850f2-2",
+      "to": "F-1c74951e5f44fe41-4",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 154 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-623231d38381f2aa",
+      "from": "F-290256c6089850f2-2",
+      "to": "F-0bfea3109bba4296-3",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 162 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-3cc55366fb6d749b",
+      "from": "F-290256c6089850f2-2",
+      "to": "F-daba703e84cf09bc-3",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 185 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-1c7d81ae11bf815f",
+      "from": "F-290256c6089850f2-2",
+      "to": "F-1c74951e5f44fe41-5",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 202 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-62322cd38381ea2b",
+      "from": "F-290256c6089850f2-2",
+      "to": "F-0bfea3109bba4296-4",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 209 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-62322bd38381e878",
+      "from": "F-290256c6089850f2-2",
+      "to": "F-0bfea3109bba4296-5",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 285 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-dc42103f63363bce",
+      "from": "F-1c74951e5f44fe41-1",
+      "to": "F-daba703e84cf09bc-6",
+      "status": "proposed",
+      "reason": "Candidate: shared IP 198.51.100.10; timestamps 40 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-7e5736154ae67f9b",
+      "from": "F-1c74951e5f44fe41-1",
+      "to": "F-0bfea3109bba4296-6",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 53 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-ececabb97eed7ebd",
+      "from": "F-1c74951e5f44fe41-1",
+      "to": "F-290256c6089850f2-4",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 140 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-7e5739154ae684b4",
+      "from": "F-1c74951e5f44fe41-1",
+      "to": "F-0bfea3109bba4296-3",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 153 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-dc42153f6336444d",
+      "from": "F-1c74951e5f44fe41-1",
+      "to": "F-daba703e84cf09bc-3",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 176 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-7e5738154ae68301",
+      "from": "F-1c74951e5f44fe41-1",
+      "to": "F-0bfea3109bba4296-4",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 200 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-7e5737154ae6814e",
+      "from": "F-1c74951e5f44fe41-1",
+      "to": "F-0bfea3109bba4296-5",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 276 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-9565ee534f92ecc0",
+      "from": "F-1c74951e5f44fe41-7",
+      "to": "F-daba703e84cf09bc-6",
+      "status": "proposed",
+      "reason": "Candidate: shared IP 198.51.100.10; timestamps 20 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-50e350ea8bb5b145",
+      "from": "F-1c74951e5f44fe41-7",
+      "to": "F-0bfea3109bba4296-6",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 33 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-3259b47b31c80e03",
+      "from": "F-1c74951e5f44fe41-7",
+      "to": "F-290256c6089850f2-4",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 120 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-50e34bea8bb5a8c6",
+      "from": "F-1c74951e5f44fe41-7",
+      "to": "F-0bfea3109bba4296-3",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 133 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-9565f3534f92f53f",
+      "from": "F-1c74951e5f44fe41-7",
+      "to": "F-daba703e84cf09bc-3",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 156 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-50e34eea8bb5addf",
+      "from": "F-1c74951e5f44fe41-7",
+      "to": "F-0bfea3109bba4296-4",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 180 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-50e34dea8bb5ac2c",
+      "from": "F-1c74951e5f44fe41-7",
+      "to": "F-0bfea3109bba4296-5",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 256 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-9565f1534f92f1d9",
+      "from": "F-1c74951e5f44fe41-7",
+      "to": "F-daba703e84cf09bc-5",
+      "status": "proposed",
+      "reason": "Candidate: shared IP 198.51.100.10; timestamps 284 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-e2cd166dafe666b5",
+      "from": "F-daba703e84cf09bc-2",
+      "to": "F-290256c6089850f2-3",
+      "status": "proposed",
+      "reason": "Candidate: same account “user4”; shared IP 10.20.0.23; timestamps 9 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-7c2f163b94612445",
+      "from": "F-daba703e84cf09bc-2",
+      "to": "F-1c74951e5f44fe41-2",
+      "status": "proposed",
+      "reason": "Candidate: same account “user4”; shared IP 10.20.0.23; timestamps 17 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-6e5e2c4f4c03485f",
+      "from": "F-daba703e84cf09bc-2",
+      "to": "F-0bfea3109bba4296-1",
+      "status": "proposed",
+      "reason": "Candidate: same account “user4”; same host-scoped session 0x67; same process name on WS-1; timestamps 26 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-6e5e294f4c034346",
+      "from": "F-daba703e84cf09bc-2",
+      "to": "F-0bfea3109bba4296-6",
+      "status": "proposed",
+      "reason": "Candidate: same process name on WS-1; timestamps 29 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-6e5e2e4f4c034bc5",
+      "from": "F-daba703e84cf09bc-2",
+      "to": "F-0bfea3109bba4296-3",
+      "status": "proposed",
+      "reason": "Candidate: same process name on WS-1; timestamps 129 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-6e5e284f4c034193",
+      "from": "F-daba703e84cf09bc-2",
+      "to": "F-0bfea3109bba4296-5",
+      "status": "proposed",
+      "reason": "Candidate: same process name on WS-1; timestamps 252 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-b90e6f1d1aeec81e",
+      "from": "F-290256c6089850f2-7",
+      "to": "F-1c74951e5f44fe41-5",
+      "status": "proposed",
+      "reason": "Candidate: shared IP 198.51.100.11; timestamps 165 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-4b2cec27fdc25d53",
+      "from": "F-290256c6089850f2-3",
+      "to": "F-1c74951e5f44fe41-2",
+      "status": "proposed",
+      "reason": "Candidate: same account “user4”; shared IP 10.20.0.23; timestamps 8 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-b46971234c55b18d",
+      "from": "F-290256c6089850f2-3",
+      "to": "F-0bfea3109bba4296-1",
+      "status": "proposed",
+      "reason": "Candidate: same account “user4”; timestamps 17 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-90bfe5668254665e",
+      "from": "F-daba703e84cf09bc-6",
+      "to": "F-1c74951e5f44fe41-3",
+      "status": "proposed",
+      "reason": "Candidate: shared IP 198.51.100.10; timestamps 40 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-90bfea6682546edd",
+      "from": "F-daba703e84cf09bc-6",
+      "to": "F-1c74951e5f44fe41-6",
+      "status": "proposed",
+      "reason": "Candidate: shared IP 198.51.100.10; timestamps 281 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-bf9244b02e43635d",
+      "from": "F-1c74951e5f44fe41-2",
+      "to": "F-0bfea3109bba4296-1",
+      "status": "proposed",
+      "reason": "Candidate: same account “user4”; timestamps 9 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-9fe7298838c00503",
+      "from": "F-0bfea3109bba4296-6",
+      "to": "F-290256c6089850f2-4",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 87 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-c1e4e5e15e125718",
+      "from": "F-0bfea3109bba4296-6",
+      "to": "F-1c74951e5f44fe41-4",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 92 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-2f36860568aec3f",
+      "from": "F-0bfea3109bba4296-6",
+      "to": "F-daba703e84cf09bc-3",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 123 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-c1e4e6e15e1258cb",
+      "from": "F-0bfea3109bba4296-6",
+      "to": "F-1c74951e5f44fe41-5",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 140 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-412acaabc8bf0a6d",
+      "from": "F-1c74951e5f44fe41-3",
+      "to": "F-0bfea3109bba4296-2",
+      "status": "proposed",
+      "reason": "Candidate: same account “user5”; timestamps 5 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-b6a008573d3d1e5d",
+      "from": "F-1c74951e5f44fe41-3",
+      "to": "F-daba703e84cf09bc-5",
+      "status": "proposed",
+      "reason": "Candidate: shared IP 198.51.100.10; timestamps 224 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-242d776444350b2b",
+      "from": "F-0bfea3109bba4296-2",
+      "to": "F-daba703e84cf09bc-3",
+      "status": "proposed",
+      "reason": "Candidate: same process name on WS-2; timestamps 91 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-fd6a195112ff6444",
+      "from": "F-0bfea3109bba4296-9",
+      "to": "F-daba703e84cf09bc-3",
+      "status": "proposed",
+      "reason": "Candidate: same process name on WS-2; timestamps 43 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-3b6c04456ac713ba",
+      "from": "F-290256c6089850f2-4",
+      "to": "F-1c74951e5f44fe41-4",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; shared IP 10.20.0.26; timestamps 5 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-88e387f66e9e5970",
+      "from": "F-290256c6089850f2-4",
+      "to": "F-0bfea3109bba4296-3",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 13 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-3e42c8fa6375ff31",
+      "from": "F-290256c6089850f2-4",
+      "to": "F-daba703e84cf09bc-3",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 36 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-3b6c05456ac7156d",
+      "from": "F-290256c6089850f2-4",
+      "to": "F-1c74951e5f44fe41-5",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 53 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-88e38ef66e9e6555",
+      "from": "F-290256c6089850f2-4",
+      "to": "F-0bfea3109bba4296-4",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 60 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-88e38df66e9e63a2",
+      "from": "F-290256c6089850f2-4",
+      "to": "F-0bfea3109bba4296-5",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 136 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-ae8deaf510ffc97d",
+      "from": "F-1c74951e5f44fe41-4",
+      "to": "F-0bfea3109bba4296-3",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 8 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-55277af01dcfa920",
+      "from": "F-1c74951e5f44fe41-4",
+      "to": "F-daba703e84cf09bc-3",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 31 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-ae8de3f510ffbd98",
+      "from": "F-1c74951e5f44fe41-4",
+      "to": "F-0bfea3109bba4296-4",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 55 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-ae8de4f510ffbf4b",
+      "from": "F-1c74951e5f44fe41-4",
+      "to": "F-0bfea3109bba4296-5",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 131 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-b16e2862778e31aa",
+      "from": "F-0bfea3109bba4296-3",
+      "to": "F-daba703e84cf09bc-3",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 23 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-40b6898100365b22",
+      "from": "F-0bfea3109bba4296-3",
+      "to": "F-1c74951e5f44fe41-5",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 40 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-7d5ceefc3f4dbe55",
+      "from": "F-daba703e84cf09bc-3",
+      "to": "F-1c74951e5f44fe41-5",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 17 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-e50dde93978536d",
+      "from": "F-daba703e84cf09bc-3",
+      "to": "F-0bfea3109bba4296-4",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; same host-scoped session 0x6b; same process name on WS-2; timestamps 24 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-e50dae939784e54",
+      "from": "F-daba703e84cf09bc-3",
+      "to": "F-0bfea3109bba4296-7",
+      "status": "proposed",
+      "reason": "Candidate: same process name on WS-2; timestamps 37 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-e50dce9397851ba",
+      "from": "F-daba703e84cf09bc-3",
+      "to": "F-0bfea3109bba4296-5",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 100 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-a19f5b7f1c45d165",
+      "from": "F-1c74951e5f44fe41-5",
+      "to": "F-0bfea3109bba4296-4",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 7 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-a19f5a7f1c45cfb2",
+      "from": "F-1c74951e5f44fe41-5",
+      "to": "F-0bfea3109bba4296-5",
+      "status": "proposed",
+      "reason": "Candidate: same account “svc_admin”; timestamps 83 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-5153b78c8f83f12d",
+      "from": "F-1c74951e5f44fe41-5",
+      "to": "F-290256c6089850f2-8",
+      "status": "proposed",
+      "reason": "Candidate: shared IP 198.51.100.11; timestamps 101 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-5153a98c8f83d963",
+      "from": "F-1c74951e5f44fe41-5",
+      "to": "F-290256c6089850f2-6",
+      "status": "proposed",
+      "reason": "Candidate: shared IP 198.51.100.11; timestamps 135 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-30fc86dbc385eda9",
+      "from": "F-daba703e84cf09bc-4",
+      "to": "F-290256c6089850f2-5",
+      "status": "proposed",
+      "reason": "Candidate: same account “user9”; shared IP 10.20.0.28; timestamps 8 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    },
+    {
+      "id": "C-931404ef322092fa",
+      "from": "F-daba703e84cf09bc-5",
+      "to": "F-1c74951e5f44fe41-6",
+      "status": "proposed",
+      "reason": "Candidate: shared IP 198.51.100.10; timestamps 17 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+      "kind": "correlation"
+    }
+  ],
+  "notes": {},
+  "collectionPlan": {
+    "expectedSources": [
+      "windows-security.xml",
+      "linux-auth.log",
+      "web-access.log",
+      "endpoint.jsonl"
+    ]
+  }
+}

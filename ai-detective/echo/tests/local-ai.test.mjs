@@ -1,0 +1,5 @@
+import {test}from'node:test';import assert from'node:assert/strict';import {analyze,permittedRequest}from'../local-api.mjs';import {validateAnalysis,sections}from'../dist/analysis-schema.js';
+const empty=()=>Object.fromEntries(sections.map(s=>[s,[]]));
+test('analysis requires real context IDs on every item',()=>{const result=empty();result.hypotheses=[{text:'Possible administration; verify identity.',evidenceIds:['E1']}];assert.equal(validateAnalysis(result,new Set(['E1'])).hypotheses.length,1);result.hypotheses[0].evidenceIds=['invented'];assert.throws(()=>validateAnalysis(result,new Set(['E1'])),/unsupported evidence citation/);});
+test('API rejects cross-site origins and non-loopback hosts',()=>{assert.ok(permittedRequest({headers:{host:'127.0.0.1:4600',origin:'http://127.0.0.1:4600'}},4600));assert.equal(permittedRequest({headers:{host:'127.0.0.1:4600',origin:'https://example.com'}},4600),false);assert.equal(permittedRequest({headers:{host:'attacker.example:4600'}},4600),false);});
+

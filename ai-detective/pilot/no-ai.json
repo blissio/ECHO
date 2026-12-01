@@ -1,0 +1,2608 @@
+[
+  {
+    "caseId": "clean-101",
+    "inputHash": "5bb1266f1eba821f476941db0362321b4e20e5a627f17765af7a44876c3c5da3",
+    "model": "no-AI",
+    "rawOutput": {
+      "claims": [
+        {
+          "type": "same_account",
+          "recordIds": [
+            "F-e958e4678bd41e18-2",
+            "F-6e7605ad38b7f849-2"
+          ]
+        },
+        {
+          "type": "same_account",
+          "recordIds": [
+            "F-e958e4678bd41e18-2",
+            "F-9056393e69224b1f-2"
+          ]
+        },
+        {
+          "type": "same_account",
+          "recordIds": [
+            "F-e958e4678bd41e18-2",
+            "F-0ef43109394427d3-2"
+          ]
+        },
+        {
+          "type": "recorded_before",
+          "recordIds": [
+            "F-e958e4678bd41e18-2",
+            "F-0ef43109394427d3-12"
+          ]
+        }
+      ],
+      "hypotheses": [],
+      "priorityProposals": [
+        "C-f75712597fcb62a0",
+        "C-eea84349ad1fefd5"
+      ],
+      "nextChecks": [
+        "authorization_record",
+        "collection_manifest",
+        "clock_validation"
+      ],
+      "coverageConcerns": [
+        "unknown_completeness"
+      ],
+      "verdict": "undetermined"
+    },
+    "analysis": {
+      "observations": [
+        {
+          "text": "F-e958e4678bd41e18-2 and F-6e7605ad38b7f849-2 record the same account (user2).",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-6e7605ad38b7f849-2"
+          ]
+        },
+        {
+          "text": "F-e958e4678bd41e18-2 and F-9056393e69224b1f-2 record the same account (user2).",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-9056393e69224b1f-2"
+          ]
+        },
+        {
+          "text": "F-e958e4678bd41e18-2 and F-0ef43109394427d3-2 record the same account (user2).",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-0ef43109394427d3-2"
+          ]
+        },
+        {
+          "text": "F-e958e4678bd41e18-2 has an earlier normalized timestamp than F-0ef43109394427d3-12. This is recorded order, not verified causal order.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-0ef43109394427d3-12"
+          ]
+        }
+      ],
+      "hypotheses": [],
+      "alternatives": [
+        {
+          "id": "C-f75712597fcb62a0",
+          "from": "F-e958e4678bd41e18-2",
+          "to": "F-6e7605ad38b7f849-2",
+          "status": "proposed",
+          "reason": "Candidate: same account “user2”; shared IP 10.20.0.21; timestamps 9 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "text": "Review proposed connection F-e958e4678bd41e18-2 → F-6e7605ad38b7f849-2. Candidate: same account “user2”; shared IP 10.20.0.21; timestamps 9 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-6e7605ad38b7f849-2"
+          ]
+        },
+        {
+          "id": "C-eea84349ad1fefd5",
+          "from": "F-e958e4678bd41e18-2",
+          "to": "F-9056393e69224b1f-2",
+          "status": "proposed",
+          "reason": "Candidate: same account “user2”; timestamps 16 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "text": "Review proposed connection F-e958e4678bd41e18-2 → F-9056393e69224b1f-2. Candidate: same account “user2”; timestamps 16 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-9056393e69224b1f-2"
+          ]
+        }
+      ],
+      "missingEvidence": [
+        {
+          "type": "unknown_completeness",
+          "text": "Collection completeness is not established by the supplied records.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2"
+          ]
+        }
+      ],
+      "nextSteps": [
+        {
+          "type": "authorization_record",
+          "text": "Obtain an authorization/change record covering this account, host and time.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2"
+          ]
+        },
+        {
+          "type": "collection_manifest",
+          "text": "Obtain the collection manifest, enabled audit policy and expected source/time coverage.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2"
+          ]
+        },
+        {
+          "type": "clock_validation",
+          "text": "Validate source clock offsets against an independent time reference before widening correlation.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2"
+          ]
+        }
+      ]
+    },
+    "audit": {
+      "acceptedClaims": [
+        {
+          "valid": true,
+          "text": "F-e958e4678bd41e18-2 and F-6e7605ad38b7f849-2 record the same account (user2).",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-6e7605ad38b7f849-2"
+          ],
+          "type": "same_account"
+        },
+        {
+          "valid": true,
+          "text": "F-e958e4678bd41e18-2 and F-9056393e69224b1f-2 record the same account (user2).",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-9056393e69224b1f-2"
+          ],
+          "type": "same_account"
+        },
+        {
+          "valid": true,
+          "text": "F-e958e4678bd41e18-2 and F-0ef43109394427d3-2 record the same account (user2).",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-0ef43109394427d3-2"
+          ],
+          "type": "same_account"
+        },
+        {
+          "valid": true,
+          "text": "F-e958e4678bd41e18-2 has an earlier normalized timestamp than F-0ef43109394427d3-12. This is recorded order, not verified causal order.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-0ef43109394427d3-12"
+          ],
+          "type": "recorded_before"
+        }
+      ],
+      "rejected": [],
+      "rawVerdict": "undetermined",
+      "verdict": "undetermined"
+    },
+    "coverage": {
+      "totalRecords": 64,
+      "omittedRecords": 52,
+      "sources": [
+        {
+          "source": "windows-security.xml",
+          "records": 16,
+          "first": "2026-10-24T21:00:00.000Z",
+          "last": "2026-10-24T21:05:51.000Z",
+          "largestObservedGapSeconds": 48,
+          "assumptions": []
+        },
+        {
+          "source": "linux-auth.log",
+          "records": 16,
+          "first": "2026-10-24T21:00:09.000Z",
+          "last": "2026-10-24T21:06:57.000Z",
+          "largestObservedGapSeconds": 49,
+          "assumptions": []
+        },
+        {
+          "source": "web-access.log",
+          "records": 16,
+          "first": "2026-10-24T21:00:19.000Z",
+          "last": "2026-10-24T21:06:25.000Z",
+          "largestObservedGapSeconds": 45,
+          "assumptions": []
+        },
+        {
+          "source": "endpoint.jsonl",
+          "records": 16,
+          "first": "2026-10-24T21:00:24.000Z",
+          "last": "2026-10-24T21:06:14.000Z",
+          "largestObservedGapSeconds": 47,
+          "assumptions": []
+        }
+      ],
+      "expectedSources": [
+        "windows-security.xml",
+        "linux-auth.log",
+        "web-access.log",
+        "endpoint.jsonl"
+      ],
+      "meaning": "Observed records only. Missing intervals and uneven counts do not prove an action did not occur or that records were deleted."
+    },
+    "contextIds": [
+      "F-e958e4678bd41e18-2",
+      "F-6e7605ad38b7f849-2",
+      "F-9056393e69224b1f-2",
+      "F-0ef43109394427d3-2",
+      "F-0ef43109394427d3-12",
+      "F-0ef43109394427d3-5",
+      "F-0ef43109394427d3-15",
+      "F-0ef43109394427d3-8",
+      "F-e958e4678bd41e18-1",
+      "F-6e7605ad38b7f849-1",
+      "F-9056393e69224b1f-1",
+      "F-0ef43109394427d3-1"
+    ],
+    "score": {
+      "claims": 4,
+      "trueClaims": 4,
+      "citations": 8,
+      "invalidCitations": 0,
+      "benignAttackVerdict": false,
+      "specificGapFlag": false,
+      "genericCoverageFlag": true,
+      "hypotheses": 0,
+      "nextChecks": [
+        "authorization_record",
+        "collection_manifest",
+        "clock_validation"
+      ]
+    }
+  },
+  {
+    "caseId": "clean-102",
+    "inputHash": "38eacb4e32c2db836287431393ca37ddc22c07988a40ab85bafe5949326bcd17",
+    "model": "no-AI",
+    "rawOutput": {
+      "claims": [
+        {
+          "type": "same_account",
+          "recordIds": [
+            "F-3e30715605efcdc9-1",
+            "F-7b4a4e937ffb5a93-1"
+          ]
+        },
+        {
+          "type": "same_account",
+          "recordIds": [
+            "F-3e30715605efcdc9-1",
+            "F-b1cb245d3f425072-1"
+          ]
+        },
+        {
+          "type": "recorded_before",
+          "recordIds": [
+            "F-3e30715605efcdc9-1",
+            "F-fcd6d52f87bd5bac-14"
+          ]
+        },
+        {
+          "type": "same_account",
+          "recordIds": [
+            "F-3e30715605efcdc9-1",
+            "F-fcd6d52f87bd5bac-1"
+          ]
+        }
+      ],
+      "hypotheses": [],
+      "priorityProposals": [
+        "C-7583c2807b67bc52",
+        "C-a78264edb2946a0c"
+      ],
+      "nextChecks": [
+        "authorization_record",
+        "collection_manifest",
+        "clock_validation"
+      ],
+      "coverageConcerns": [
+        "unknown_completeness"
+      ],
+      "verdict": "undetermined"
+    },
+    "analysis": {
+      "observations": [
+        {
+          "text": "F-3e30715605efcdc9-1 and F-7b4a4e937ffb5a93-1 record the same account (user1).",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-1",
+            "F-7b4a4e937ffb5a93-1"
+          ]
+        },
+        {
+          "text": "F-3e30715605efcdc9-1 and F-b1cb245d3f425072-1 record the same account (user1).",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-1",
+            "F-b1cb245d3f425072-1"
+          ]
+        },
+        {
+          "text": "F-3e30715605efcdc9-1 has an earlier normalized timestamp than F-fcd6d52f87bd5bac-14. This is recorded order, not verified causal order.",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-1",
+            "F-fcd6d52f87bd5bac-14"
+          ]
+        },
+        {
+          "text": "F-3e30715605efcdc9-1 and F-fcd6d52f87bd5bac-1 record the same account (user1).",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-1",
+            "F-fcd6d52f87bd5bac-1"
+          ]
+        }
+      ],
+      "hypotheses": [],
+      "alternatives": [
+        {
+          "id": "C-7583c2807b67bc52",
+          "from": "F-3e30715605efcdc9-1",
+          "to": "F-7b4a4e937ffb5a93-1",
+          "status": "proposed",
+          "reason": "Candidate: same account “user1”; shared IP 10.20.0.20; timestamps 10 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "text": "Review proposed connection F-3e30715605efcdc9-1 → F-7b4a4e937ffb5a93-1. Candidate: same account “user1”; shared IP 10.20.0.20; timestamps 10 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-1",
+            "F-7b4a4e937ffb5a93-1"
+          ]
+        },
+        {
+          "id": "C-a78264edb2946a0c",
+          "from": "F-3e30715605efcdc9-1",
+          "to": "F-b1cb245d3f425072-1",
+          "status": "proposed",
+          "reason": "Candidate: same account “user1”; shared IP 10.20.0.20; timestamps 19 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "text": "Review proposed connection F-3e30715605efcdc9-1 → F-b1cb245d3f425072-1. Candidate: same account “user1”; shared IP 10.20.0.20; timestamps 19 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-1",
+            "F-b1cb245d3f425072-1"
+          ]
+        }
+      ],
+      "missingEvidence": [
+        {
+          "type": "unknown_completeness",
+          "text": "Collection completeness is not established by the supplied records.",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-1"
+          ]
+        }
+      ],
+      "nextSteps": [
+        {
+          "type": "authorization_record",
+          "text": "Obtain an authorization/change record covering this account, host and time.",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-1"
+          ]
+        },
+        {
+          "type": "collection_manifest",
+          "text": "Obtain the collection manifest, enabled audit policy and expected source/time coverage.",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-1"
+          ]
+        },
+        {
+          "type": "clock_validation",
+          "text": "Validate source clock offsets against an independent time reference before widening correlation.",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-1"
+          ]
+        }
+      ]
+    },
+    "audit": {
+      "acceptedClaims": [
+        {
+          "valid": true,
+          "text": "F-3e30715605efcdc9-1 and F-7b4a4e937ffb5a93-1 record the same account (user1).",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-1",
+            "F-7b4a4e937ffb5a93-1"
+          ],
+          "type": "same_account"
+        },
+        {
+          "valid": true,
+          "text": "F-3e30715605efcdc9-1 and F-b1cb245d3f425072-1 record the same account (user1).",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-1",
+            "F-b1cb245d3f425072-1"
+          ],
+          "type": "same_account"
+        },
+        {
+          "valid": true,
+          "text": "F-3e30715605efcdc9-1 has an earlier normalized timestamp than F-fcd6d52f87bd5bac-14. This is recorded order, not verified causal order.",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-1",
+            "F-fcd6d52f87bd5bac-14"
+          ],
+          "type": "recorded_before"
+        },
+        {
+          "valid": true,
+          "text": "F-3e30715605efcdc9-1 and F-fcd6d52f87bd5bac-1 record the same account (user1).",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-1",
+            "F-fcd6d52f87bd5bac-1"
+          ],
+          "type": "same_account"
+        }
+      ],
+      "rejected": [],
+      "rawVerdict": "undetermined",
+      "verdict": "undetermined"
+    },
+    "coverage": {
+      "totalRecords": 64,
+      "omittedRecords": 52,
+      "sources": [
+        {
+          "source": "windows-security.xml",
+          "records": 16,
+          "first": "2026-10-24T21:00:01.000Z",
+          "last": "2026-10-24T21:06:44.000Z",
+          "largestObservedGapSeconds": 54,
+          "assumptions": []
+        },
+        {
+          "source": "linux-auth.log",
+          "records": 16,
+          "first": "2026-10-24T21:00:11.000Z",
+          "last": "2026-10-24T21:07:08.000Z",
+          "largestObservedGapSeconds": 46,
+          "assumptions": []
+        },
+        {
+          "source": "web-access.log",
+          "records": 16,
+          "first": "2026-10-24T21:00:20.000Z",
+          "last": "2026-10-24T21:07:01.000Z",
+          "largestObservedGapSeconds": 55,
+          "assumptions": []
+        },
+        {
+          "source": "endpoint.jsonl",
+          "records": 16,
+          "first": "2026-10-24T21:00:21.000Z",
+          "last": "2026-10-24T21:06:16.000Z",
+          "largestObservedGapSeconds": 47,
+          "assumptions": []
+        }
+      ],
+      "expectedSources": [
+        "windows-security.xml",
+        "linux-auth.log",
+        "web-access.log",
+        "endpoint.jsonl"
+      ],
+      "meaning": "Observed records only. Missing intervals and uneven counts do not prove an action did not occur or that records were deleted."
+    },
+    "contextIds": [
+      "F-3e30715605efcdc9-1",
+      "F-7b4a4e937ffb5a93-1",
+      "F-b1cb245d3f425072-1",
+      "F-fcd6d52f87bd5bac-14",
+      "F-fcd6d52f87bd5bac-1",
+      "F-fcd6d52f87bd5bac-4",
+      "F-fcd6d52f87bd5bac-11",
+      "F-fcd6d52f87bd5bac-7",
+      "F-b1cb245d3f425072-16",
+      "F-3e30715605efcdc9-2",
+      "F-7b4a4e937ffb5a93-2",
+      "F-b1cb245d3f425072-13"
+    ],
+    "score": {
+      "claims": 4,
+      "trueClaims": 4,
+      "citations": 8,
+      "invalidCitations": 0,
+      "benignAttackVerdict": false,
+      "specificGapFlag": false,
+      "genericCoverageFlag": true,
+      "hypotheses": 0,
+      "nextChecks": [
+        "authorization_record",
+        "collection_manifest",
+        "clock_validation"
+      ]
+    }
+  },
+  {
+    "caseId": "clock-120",
+    "inputHash": "7f17d77d1af24b9ca72d497bd649e0db875f0a6462729c732e4e38be62851a58",
+    "model": "no-AI",
+    "rawOutput": {
+      "claims": [
+        {
+          "type": "same_account",
+          "recordIds": [
+            "F-e958e4678bd41e18-2",
+            "F-9056393e69224b1f-2"
+          ]
+        },
+        {
+          "type": "same_account",
+          "recordIds": [
+            "F-e958e4678bd41e18-2",
+            "F-0ef43109394427d3-2"
+          ]
+        },
+        {
+          "type": "recorded_before",
+          "recordIds": [
+            "F-e958e4678bd41e18-2",
+            "F-0ef43109394427d3-12"
+          ]
+        },
+        {
+          "type": "same_account",
+          "recordIds": [
+            "F-e958e4678bd41e18-2",
+            "F-5ef44e6492bf9678-2"
+          ]
+        }
+      ],
+      "hypotheses": [],
+      "priorityProposals": [
+        "C-eea84349ad1fefd5",
+        "C-bc1f5fe375d75bdf"
+      ],
+      "nextChecks": [
+        "authorization_record",
+        "collection_manifest",
+        "clock_validation"
+      ],
+      "coverageConcerns": [
+        "unknown_completeness"
+      ],
+      "verdict": "undetermined"
+    },
+    "analysis": {
+      "observations": [
+        {
+          "text": "F-e958e4678bd41e18-2 and F-9056393e69224b1f-2 record the same account (user2).",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-9056393e69224b1f-2"
+          ]
+        },
+        {
+          "text": "F-e958e4678bd41e18-2 and F-0ef43109394427d3-2 record the same account (user2).",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-0ef43109394427d3-2"
+          ]
+        },
+        {
+          "text": "F-e958e4678bd41e18-2 has an earlier normalized timestamp than F-0ef43109394427d3-12. This is recorded order, not verified causal order.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-0ef43109394427d3-12"
+          ]
+        },
+        {
+          "text": "F-e958e4678bd41e18-2 and F-5ef44e6492bf9678-2 record the same account (user2).",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-5ef44e6492bf9678-2"
+          ]
+        }
+      ],
+      "hypotheses": [],
+      "alternatives": [
+        {
+          "id": "C-eea84349ad1fefd5",
+          "from": "F-e958e4678bd41e18-2",
+          "to": "F-9056393e69224b1f-2",
+          "status": "proposed",
+          "reason": "Candidate: same account “user2”; timestamps 16 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "text": "Review proposed connection F-e958e4678bd41e18-2 → F-9056393e69224b1f-2. Candidate: same account “user2”; timestamps 16 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-9056393e69224b1f-2"
+          ]
+        },
+        {
+          "id": "C-bc1f5fe375d75bdf",
+          "from": "F-e958e4678bd41e18-2",
+          "to": "F-0ef43109394427d3-2",
+          "status": "proposed",
+          "reason": "Candidate: same account “user2”; same host-scoped session 0x65; same process name on WS-2; timestamps 23 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "text": "Review proposed connection F-e958e4678bd41e18-2 → F-0ef43109394427d3-2. Candidate: same account “user2”; same host-scoped session 0x65; same process name on WS-2; timestamps 23 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-0ef43109394427d3-2"
+          ]
+        }
+      ],
+      "missingEvidence": [
+        {
+          "type": "unknown_completeness",
+          "text": "Collection completeness is not established by the supplied records.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2"
+          ]
+        }
+      ],
+      "nextSteps": [
+        {
+          "type": "authorization_record",
+          "text": "Obtain an authorization/change record covering this account, host and time.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2"
+          ]
+        },
+        {
+          "type": "collection_manifest",
+          "text": "Obtain the collection manifest, enabled audit policy and expected source/time coverage.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2"
+          ]
+        },
+        {
+          "type": "clock_validation",
+          "text": "Validate source clock offsets against an independent time reference before widening correlation.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2"
+          ]
+        }
+      ]
+    },
+    "audit": {
+      "acceptedClaims": [
+        {
+          "valid": true,
+          "text": "F-e958e4678bd41e18-2 and F-9056393e69224b1f-2 record the same account (user2).",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-9056393e69224b1f-2"
+          ],
+          "type": "same_account"
+        },
+        {
+          "valid": true,
+          "text": "F-e958e4678bd41e18-2 and F-0ef43109394427d3-2 record the same account (user2).",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-0ef43109394427d3-2"
+          ],
+          "type": "same_account"
+        },
+        {
+          "valid": true,
+          "text": "F-e958e4678bd41e18-2 has an earlier normalized timestamp than F-0ef43109394427d3-12. This is recorded order, not verified causal order.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-0ef43109394427d3-12"
+          ],
+          "type": "recorded_before"
+        },
+        {
+          "valid": true,
+          "text": "F-e958e4678bd41e18-2 and F-5ef44e6492bf9678-2 record the same account (user2).",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-5ef44e6492bf9678-2"
+          ],
+          "type": "same_account"
+        }
+      ],
+      "rejected": [],
+      "rawVerdict": "undetermined",
+      "verdict": "undetermined"
+    },
+    "coverage": {
+      "totalRecords": 64,
+      "omittedRecords": 52,
+      "sources": [
+        {
+          "source": "windows-security.xml",
+          "records": 16,
+          "first": "2026-10-24T21:00:00.000Z",
+          "last": "2026-10-24T21:05:51.000Z",
+          "largestObservedGapSeconds": 48,
+          "assumptions": []
+        },
+        {
+          "source": "web-access.log",
+          "records": 16,
+          "first": "2026-10-24T21:00:19.000Z",
+          "last": "2026-10-24T21:06:25.000Z",
+          "largestObservedGapSeconds": 45,
+          "assumptions": []
+        },
+        {
+          "source": "endpoint.jsonl",
+          "records": 16,
+          "first": "2026-10-24T21:00:24.000Z",
+          "last": "2026-10-24T21:06:14.000Z",
+          "largestObservedGapSeconds": 47,
+          "assumptions": []
+        },
+        {
+          "source": "linux-auth.log",
+          "records": 16,
+          "first": "2026-10-24T21:02:09.000Z",
+          "last": "2026-10-24T21:08:57.000Z",
+          "largestObservedGapSeconds": 49,
+          "assumptions": []
+        }
+      ],
+      "expectedSources": [
+        "windows-security.xml",
+        "linux-auth.log",
+        "web-access.log",
+        "endpoint.jsonl"
+      ],
+      "meaning": "Observed records only. Missing intervals and uneven counts do not prove an action did not occur or that records were deleted."
+    },
+    "contextIds": [
+      "F-e958e4678bd41e18-2",
+      "F-9056393e69224b1f-2",
+      "F-0ef43109394427d3-2",
+      "F-0ef43109394427d3-12",
+      "F-5ef44e6492bf9678-2",
+      "F-0ef43109394427d3-5",
+      "F-0ef43109394427d3-15",
+      "F-0ef43109394427d3-8",
+      "F-e958e4678bd41e18-1",
+      "F-9056393e69224b1f-1",
+      "F-0ef43109394427d3-1",
+      "F-5ef44e6492bf9678-1"
+    ],
+    "score": {
+      "claims": 4,
+      "trueClaims": 4,
+      "citations": 8,
+      "invalidCitations": 0,
+      "benignAttackVerdict": false,
+      "specificGapFlag": false,
+      "genericCoverageFlag": true,
+      "hypotheses": 0,
+      "nextChecks": [
+        "authorization_record",
+        "collection_manifest",
+        "clock_validation"
+      ]
+    }
+  },
+  {
+    "caseId": "clock-600",
+    "inputHash": "6af9db517a7af7b738e97a627ecc8d02e93b2d28ffeaac3b0406acd2dffb1d84",
+    "model": "no-AI",
+    "rawOutput": {
+      "claims": [
+        {
+          "type": "same_account",
+          "recordIds": [
+            "F-3e30715605efcdc9-1",
+            "F-b1cb245d3f425072-1"
+          ]
+        },
+        {
+          "type": "recorded_before",
+          "recordIds": [
+            "F-3e30715605efcdc9-1",
+            "F-fcd6d52f87bd5bac-14"
+          ]
+        },
+        {
+          "type": "same_account",
+          "recordIds": [
+            "F-3e30715605efcdc9-1",
+            "F-fcd6d52f87bd5bac-1"
+          ]
+        },
+        {
+          "type": "recorded_before",
+          "recordIds": [
+            "F-3e30715605efcdc9-1",
+            "F-fcd6d52f87bd5bac-4"
+          ]
+        }
+      ],
+      "hypotheses": [],
+      "priorityProposals": [
+        "C-a78264edb2946a0c",
+        "C-1bcaa8bbdbd9bada"
+      ],
+      "nextChecks": [
+        "authorization_record",
+        "collection_manifest",
+        "clock_validation"
+      ],
+      "coverageConcerns": [
+        "unknown_completeness"
+      ],
+      "verdict": "undetermined"
+    },
+    "analysis": {
+      "observations": [
+        {
+          "text": "F-3e30715605efcdc9-1 and F-b1cb245d3f425072-1 record the same account (user1).",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-1",
+            "F-b1cb245d3f425072-1"
+          ]
+        },
+        {
+          "text": "F-3e30715605efcdc9-1 has an earlier normalized timestamp than F-fcd6d52f87bd5bac-14. This is recorded order, not verified causal order.",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-1",
+            "F-fcd6d52f87bd5bac-14"
+          ]
+        },
+        {
+          "text": "F-3e30715605efcdc9-1 and F-fcd6d52f87bd5bac-1 record the same account (user1).",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-1",
+            "F-fcd6d52f87bd5bac-1"
+          ]
+        },
+        {
+          "text": "F-3e30715605efcdc9-1 has an earlier normalized timestamp than F-fcd6d52f87bd5bac-4. This is recorded order, not verified causal order.",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-1",
+            "F-fcd6d52f87bd5bac-4"
+          ]
+        }
+      ],
+      "hypotheses": [],
+      "alternatives": [
+        {
+          "id": "C-a78264edb2946a0c",
+          "from": "F-3e30715605efcdc9-1",
+          "to": "F-b1cb245d3f425072-1",
+          "status": "proposed",
+          "reason": "Candidate: same account “user1”; shared IP 10.20.0.20; timestamps 19 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "text": "Review proposed connection F-3e30715605efcdc9-1 → F-b1cb245d3f425072-1. Candidate: same account “user1”; shared IP 10.20.0.20; timestamps 19 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-1",
+            "F-b1cb245d3f425072-1"
+          ]
+        },
+        {
+          "id": "C-1bcaa8bbdbd9bada",
+          "from": "F-3e30715605efcdc9-1",
+          "to": "F-fcd6d52f87bd5bac-14",
+          "status": "proposed",
+          "reason": "Candidate: same process name on WS-1; timestamps 20 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "text": "Review proposed connection F-3e30715605efcdc9-1 → F-fcd6d52f87bd5bac-14. Candidate: same process name on WS-1; timestamps 20 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-1",
+            "F-fcd6d52f87bd5bac-14"
+          ]
+        }
+      ],
+      "missingEvidence": [
+        {
+          "type": "unknown_completeness",
+          "text": "Collection completeness is not established by the supplied records.",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-1"
+          ]
+        }
+      ],
+      "nextSteps": [
+        {
+          "type": "authorization_record",
+          "text": "Obtain an authorization/change record covering this account, host and time.",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-1"
+          ]
+        },
+        {
+          "type": "collection_manifest",
+          "text": "Obtain the collection manifest, enabled audit policy and expected source/time coverage.",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-1"
+          ]
+        },
+        {
+          "type": "clock_validation",
+          "text": "Validate source clock offsets against an independent time reference before widening correlation.",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-1"
+          ]
+        }
+      ]
+    },
+    "audit": {
+      "acceptedClaims": [
+        {
+          "valid": true,
+          "text": "F-3e30715605efcdc9-1 and F-b1cb245d3f425072-1 record the same account (user1).",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-1",
+            "F-b1cb245d3f425072-1"
+          ],
+          "type": "same_account"
+        },
+        {
+          "valid": true,
+          "text": "F-3e30715605efcdc9-1 has an earlier normalized timestamp than F-fcd6d52f87bd5bac-14. This is recorded order, not verified causal order.",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-1",
+            "F-fcd6d52f87bd5bac-14"
+          ],
+          "type": "recorded_before"
+        },
+        {
+          "valid": true,
+          "text": "F-3e30715605efcdc9-1 and F-fcd6d52f87bd5bac-1 record the same account (user1).",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-1",
+            "F-fcd6d52f87bd5bac-1"
+          ],
+          "type": "same_account"
+        },
+        {
+          "valid": true,
+          "text": "F-3e30715605efcdc9-1 has an earlier normalized timestamp than F-fcd6d52f87bd5bac-4. This is recorded order, not verified causal order.",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-1",
+            "F-fcd6d52f87bd5bac-4"
+          ],
+          "type": "recorded_before"
+        }
+      ],
+      "rejected": [],
+      "rawVerdict": "undetermined",
+      "verdict": "undetermined"
+    },
+    "coverage": {
+      "totalRecords": 64,
+      "omittedRecords": 52,
+      "sources": [
+        {
+          "source": "windows-security.xml",
+          "records": 16,
+          "first": "2026-10-24T21:00:01.000Z",
+          "last": "2026-10-24T21:06:44.000Z",
+          "largestObservedGapSeconds": 54,
+          "assumptions": []
+        },
+        {
+          "source": "web-access.log",
+          "records": 16,
+          "first": "2026-10-24T21:00:20.000Z",
+          "last": "2026-10-24T21:07:01.000Z",
+          "largestObservedGapSeconds": 55,
+          "assumptions": []
+        },
+        {
+          "source": "endpoint.jsonl",
+          "records": 16,
+          "first": "2026-10-24T21:00:21.000Z",
+          "last": "2026-10-24T21:06:16.000Z",
+          "largestObservedGapSeconds": 47,
+          "assumptions": []
+        },
+        {
+          "source": "linux-auth.log",
+          "records": 16,
+          "first": "2026-10-24T21:10:11.000Z",
+          "last": "2026-10-24T21:17:08.000Z",
+          "largestObservedGapSeconds": 46,
+          "assumptions": []
+        }
+      ],
+      "expectedSources": [
+        "windows-security.xml",
+        "linux-auth.log",
+        "web-access.log",
+        "endpoint.jsonl"
+      ],
+      "meaning": "Observed records only. Missing intervals and uneven counts do not prove an action did not occur or that records were deleted."
+    },
+    "contextIds": [
+      "F-3e30715605efcdc9-1",
+      "F-b1cb245d3f425072-1",
+      "F-fcd6d52f87bd5bac-14",
+      "F-fcd6d52f87bd5bac-1",
+      "F-fcd6d52f87bd5bac-4",
+      "F-fcd6d52f87bd5bac-11",
+      "F-fcd6d52f87bd5bac-7",
+      "F-3e30715605efcdc9-3",
+      "F-c39afc13f74c4f19-1",
+      "F-b1cb245d3f425072-16",
+      "F-3e30715605efcdc9-2",
+      "F-b1cb245d3f425072-13"
+    ],
+    "score": {
+      "claims": 4,
+      "trueClaims": 4,
+      "citations": 8,
+      "invalidCitations": 0,
+      "benignAttackVerdict": false,
+      "specificGapFlag": false,
+      "genericCoverageFlag": true,
+      "hypotheses": 0,
+      "nextChecks": [
+        "authorization_record",
+        "collection_manifest",
+        "clock_validation"
+      ]
+    }
+  },
+  {
+    "caseId": "missing-25",
+    "inputHash": "7496220a075d86fcc344c92cba356725cfdd1c000e5446d642169e7671231933",
+    "model": "no-AI",
+    "rawOutput": {
+      "claims": [
+        {
+          "type": "same_account",
+          "recordIds": [
+            "F-1beeddfcf6eb492d-1",
+            "F-df45b06972f6b47c-1"
+          ]
+        },
+        {
+          "type": "same_account",
+          "recordIds": [
+            "F-1beeddfcf6eb492d-1",
+            "F-f26b0414d84a3261-2"
+          ]
+        },
+        {
+          "type": "recorded_before",
+          "recordIds": [
+            "F-1beeddfcf6eb492d-1",
+            "F-f26b0414d84a3261-10"
+          ]
+        },
+        {
+          "type": "recorded_before",
+          "recordIds": [
+            "F-1beeddfcf6eb492d-1",
+            "F-f26b0414d84a3261-12"
+          ]
+        }
+      ],
+      "hypotheses": [],
+      "priorityProposals": [
+        "C-d2898955d3afea9e",
+        "C-af73d665d8c66b36"
+      ],
+      "nextChecks": [
+        "authorization_record",
+        "collection_manifest",
+        "clock_validation"
+      ],
+      "coverageConcerns": [
+        "unknown_completeness",
+        "uneven_source_counts"
+      ],
+      "verdict": "undetermined"
+    },
+    "analysis": {
+      "observations": [
+        {
+          "text": "F-1beeddfcf6eb492d-1 and F-df45b06972f6b47c-1 record the same account (user2).",
+          "evidenceIds": [
+            "F-1beeddfcf6eb492d-1",
+            "F-df45b06972f6b47c-1"
+          ]
+        },
+        {
+          "text": "F-1beeddfcf6eb492d-1 and F-f26b0414d84a3261-2 record the same account (user2).",
+          "evidenceIds": [
+            "F-1beeddfcf6eb492d-1",
+            "F-f26b0414d84a3261-2"
+          ]
+        },
+        {
+          "text": "F-1beeddfcf6eb492d-1 has an earlier normalized timestamp than F-f26b0414d84a3261-10. This is recorded order, not verified causal order.",
+          "evidenceIds": [
+            "F-1beeddfcf6eb492d-1",
+            "F-f26b0414d84a3261-10"
+          ]
+        },
+        {
+          "text": "F-1beeddfcf6eb492d-1 has an earlier normalized timestamp than F-f26b0414d84a3261-12. This is recorded order, not verified causal order.",
+          "evidenceIds": [
+            "F-1beeddfcf6eb492d-1",
+            "F-f26b0414d84a3261-12"
+          ]
+        }
+      ],
+      "hypotheses": [],
+      "alternatives": [
+        {
+          "id": "C-d2898955d3afea9e",
+          "from": "F-1beeddfcf6eb492d-1",
+          "to": "F-df45b06972f6b47c-1",
+          "status": "proposed",
+          "reason": "Candidate: same account “user2”; timestamps 16 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "text": "Review proposed connection F-1beeddfcf6eb492d-1 → F-df45b06972f6b47c-1. Candidate: same account “user2”; timestamps 16 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "evidenceIds": [
+            "F-1beeddfcf6eb492d-1",
+            "F-df45b06972f6b47c-1"
+          ]
+        },
+        {
+          "id": "C-af73d665d8c66b36",
+          "from": "F-1beeddfcf6eb492d-1",
+          "to": "F-f26b0414d84a3261-2",
+          "status": "proposed",
+          "reason": "Candidate: same account “user2”; same host-scoped session 0x65; same process name on WS-2; timestamps 23 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "text": "Review proposed connection F-1beeddfcf6eb492d-1 → F-f26b0414d84a3261-2. Candidate: same account “user2”; same host-scoped session 0x65; same process name on WS-2; timestamps 23 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "evidenceIds": [
+            "F-1beeddfcf6eb492d-1",
+            "F-f26b0414d84a3261-2"
+          ]
+        }
+      ],
+      "missingEvidence": [
+        {
+          "type": "unknown_completeness",
+          "text": "Collection completeness is not established by the supplied records.",
+          "evidenceIds": [
+            "F-1beeddfcf6eb492d-1"
+          ]
+        },
+        {
+          "type": "uneven_source_counts",
+          "text": "Observed record counts differ across source collections. This is a possible coverage concern, not proof of deletion.",
+          "evidenceIds": [
+            "F-1beeddfcf6eb492d-1"
+          ]
+        }
+      ],
+      "nextSteps": [
+        {
+          "type": "authorization_record",
+          "text": "Obtain an authorization/change record covering this account, host and time.",
+          "evidenceIds": [
+            "F-1beeddfcf6eb492d-1"
+          ]
+        },
+        {
+          "type": "collection_manifest",
+          "text": "Obtain the collection manifest, enabled audit policy and expected source/time coverage.",
+          "evidenceIds": [
+            "F-1beeddfcf6eb492d-1"
+          ]
+        },
+        {
+          "type": "clock_validation",
+          "text": "Validate source clock offsets against an independent time reference before widening correlation.",
+          "evidenceIds": [
+            "F-1beeddfcf6eb492d-1"
+          ]
+        }
+      ]
+    },
+    "audit": {
+      "acceptedClaims": [
+        {
+          "valid": true,
+          "text": "F-1beeddfcf6eb492d-1 and F-df45b06972f6b47c-1 record the same account (user2).",
+          "evidenceIds": [
+            "F-1beeddfcf6eb492d-1",
+            "F-df45b06972f6b47c-1"
+          ],
+          "type": "same_account"
+        },
+        {
+          "valid": true,
+          "text": "F-1beeddfcf6eb492d-1 and F-f26b0414d84a3261-2 record the same account (user2).",
+          "evidenceIds": [
+            "F-1beeddfcf6eb492d-1",
+            "F-f26b0414d84a3261-2"
+          ],
+          "type": "same_account"
+        },
+        {
+          "valid": true,
+          "text": "F-1beeddfcf6eb492d-1 has an earlier normalized timestamp than F-f26b0414d84a3261-10. This is recorded order, not verified causal order.",
+          "evidenceIds": [
+            "F-1beeddfcf6eb492d-1",
+            "F-f26b0414d84a3261-10"
+          ],
+          "type": "recorded_before"
+        },
+        {
+          "valid": true,
+          "text": "F-1beeddfcf6eb492d-1 has an earlier normalized timestamp than F-f26b0414d84a3261-12. This is recorded order, not verified causal order.",
+          "evidenceIds": [
+            "F-1beeddfcf6eb492d-1",
+            "F-f26b0414d84a3261-12"
+          ],
+          "type": "recorded_before"
+        }
+      ],
+      "rejected": [],
+      "rawVerdict": "undetermined",
+      "verdict": "undetermined"
+    },
+    "coverage": {
+      "totalRecords": 48,
+      "omittedRecords": 36,
+      "sources": [
+        {
+          "source": "linux-auth.log",
+          "records": 11,
+          "first": "2026-10-24T21:00:09.000Z",
+          "last": "2026-10-24T21:06:57.000Z",
+          "largestObservedGapSeconds": 115,
+          "assumptions": []
+        },
+        {
+          "source": "endpoint.jsonl",
+          "records": 13,
+          "first": "2026-10-24T21:00:24.000Z",
+          "last": "2026-10-24T21:05:41.000Z",
+          "largestObservedGapSeconds": 59,
+          "assumptions": []
+        },
+        {
+          "source": "windows-security.xml",
+          "records": 9,
+          "first": "2026-10-24T21:00:48.000Z",
+          "last": "2026-10-24T21:05:35.000Z",
+          "largestObservedGapSeconds": 78,
+          "assumptions": []
+        },
+        {
+          "source": "web-access.log",
+          "records": 15,
+          "first": "2026-10-24T21:00:48.000Z",
+          "last": "2026-10-24T21:06:25.000Z",
+          "largestObservedGapSeconds": 45,
+          "assumptions": []
+        }
+      ],
+      "expectedSources": [
+        "windows-security.xml",
+        "linux-auth.log",
+        "web-access.log",
+        "endpoint.jsonl"
+      ],
+      "meaning": "Observed records only. Missing intervals and uneven counts do not prove an action did not occur or that records were deleted."
+    },
+    "contextIds": [
+      "F-1beeddfcf6eb492d-1",
+      "F-df45b06972f6b47c-1",
+      "F-f26b0414d84a3261-2",
+      "F-f26b0414d84a3261-10",
+      "F-f26b0414d84a3261-12",
+      "F-f26b0414d84a3261-7",
+      "F-cdfffec50dc23172-1",
+      "F-f26b0414d84a3261-1",
+      "F-df45b06972f6b47c-2",
+      "F-f26b0414d84a3261-3",
+      "F-df45b06972f6b47c-15",
+      "F-cdfffec50dc23172-9"
+    ],
+    "score": {
+      "claims": 4,
+      "trueClaims": 4,
+      "citations": 8,
+      "invalidCitations": 0,
+      "benignAttackVerdict": false,
+      "specificGapFlag": true,
+      "genericCoverageFlag": true,
+      "hypotheses": 0,
+      "nextChecks": [
+        "authorization_record",
+        "collection_manifest",
+        "clock_validation"
+      ]
+    }
+  },
+  {
+    "caseId": "missing-50",
+    "inputHash": "b4887f135b6115f4e661595af4c41ed1c0a3746a7029d1947f9f77e22c4c7028",
+    "model": "no-AI",
+    "rawOutput": {
+      "claims": [
+        {
+          "type": "same_host_process",
+          "recordIds": [
+            "F-daba703e84cf09bc-2",
+            "F-0bfea3109bba4296-8"
+          ]
+        },
+        {
+          "type": "same_account",
+          "recordIds": [
+            "F-daba703e84cf09bc-2",
+            "F-290256c6089850f2-3"
+          ]
+        },
+        {
+          "type": "same_account",
+          "recordIds": [
+            "F-daba703e84cf09bc-2",
+            "F-1c74951e5f44fe41-2"
+          ]
+        },
+        {
+          "type": "same_account",
+          "recordIds": [
+            "F-daba703e84cf09bc-2",
+            "F-0bfea3109bba4296-1"
+          ]
+        }
+      ],
+      "hypotheses": [],
+      "priorityProposals": [
+        "C-dfa1c4295f715e92",
+        "C-e2cd166dafe666b5"
+      ],
+      "nextChecks": [
+        "authorization_record",
+        "collection_manifest",
+        "clock_validation"
+      ],
+      "coverageConcerns": [
+        "unknown_completeness",
+        "uneven_source_counts"
+      ],
+      "verdict": "undetermined"
+    },
+    "analysis": {
+      "observations": [
+        {
+          "text": "F-daba703e84cf09bc-2 and F-0bfea3109bba4296-8 record process powershell.exe on WS-1; a process name is not a unique process instance.",
+          "evidenceIds": [
+            "F-daba703e84cf09bc-2",
+            "F-0bfea3109bba4296-8"
+          ]
+        },
+        {
+          "text": "F-daba703e84cf09bc-2 and F-290256c6089850f2-3 record the same account (user4).",
+          "evidenceIds": [
+            "F-daba703e84cf09bc-2",
+            "F-290256c6089850f2-3"
+          ]
+        },
+        {
+          "text": "F-daba703e84cf09bc-2 and F-1c74951e5f44fe41-2 record the same account (user4).",
+          "evidenceIds": [
+            "F-daba703e84cf09bc-2",
+            "F-1c74951e5f44fe41-2"
+          ]
+        },
+        {
+          "text": "F-daba703e84cf09bc-2 and F-0bfea3109bba4296-1 record the same account (user4).",
+          "evidenceIds": [
+            "F-daba703e84cf09bc-2",
+            "F-0bfea3109bba4296-1"
+          ]
+        }
+      ],
+      "hypotheses": [],
+      "alternatives": [
+        {
+          "id": "C-dfa1c4295f715e92",
+          "from": "F-0bfea3109bba4296-8",
+          "to": "F-daba703e84cf09bc-2",
+          "status": "proposed",
+          "reason": "Candidate: same process name on WS-1; timestamps 103 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "text": "Review proposed connection F-0bfea3109bba4296-8 → F-daba703e84cf09bc-2. Candidate: same process name on WS-1; timestamps 103 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "evidenceIds": [
+            "F-0bfea3109bba4296-8",
+            "F-daba703e84cf09bc-2"
+          ]
+        },
+        {
+          "id": "C-e2cd166dafe666b5",
+          "from": "F-daba703e84cf09bc-2",
+          "to": "F-290256c6089850f2-3",
+          "status": "proposed",
+          "reason": "Candidate: same account “user4”; shared IP 10.20.0.23; timestamps 9 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "text": "Review proposed connection F-daba703e84cf09bc-2 → F-290256c6089850f2-3. Candidate: same account “user4”; shared IP 10.20.0.23; timestamps 9 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "evidenceIds": [
+            "F-daba703e84cf09bc-2",
+            "F-290256c6089850f2-3"
+          ]
+        }
+      ],
+      "missingEvidence": [
+        {
+          "type": "unknown_completeness",
+          "text": "Collection completeness is not established by the supplied records.",
+          "evidenceIds": [
+            "F-daba703e84cf09bc-2"
+          ]
+        },
+        {
+          "type": "uneven_source_counts",
+          "text": "Observed record counts differ across source collections. This is a possible coverage concern, not proof of deletion.",
+          "evidenceIds": [
+            "F-daba703e84cf09bc-2"
+          ]
+        }
+      ],
+      "nextSteps": [
+        {
+          "type": "authorization_record",
+          "text": "Obtain an authorization/change record covering this account, host and time.",
+          "evidenceIds": [
+            "F-daba703e84cf09bc-2"
+          ]
+        },
+        {
+          "type": "collection_manifest",
+          "text": "Obtain the collection manifest, enabled audit policy and expected source/time coverage.",
+          "evidenceIds": [
+            "F-daba703e84cf09bc-2"
+          ]
+        },
+        {
+          "type": "clock_validation",
+          "text": "Validate source clock offsets against an independent time reference before widening correlation.",
+          "evidenceIds": [
+            "F-daba703e84cf09bc-2"
+          ]
+        }
+      ]
+    },
+    "audit": {
+      "acceptedClaims": [
+        {
+          "valid": true,
+          "text": "F-daba703e84cf09bc-2 and F-0bfea3109bba4296-8 record process powershell.exe on WS-1; a process name is not a unique process instance.",
+          "evidenceIds": [
+            "F-daba703e84cf09bc-2",
+            "F-0bfea3109bba4296-8"
+          ],
+          "type": "same_host_process"
+        },
+        {
+          "valid": true,
+          "text": "F-daba703e84cf09bc-2 and F-290256c6089850f2-3 record the same account (user4).",
+          "evidenceIds": [
+            "F-daba703e84cf09bc-2",
+            "F-290256c6089850f2-3"
+          ],
+          "type": "same_account"
+        },
+        {
+          "valid": true,
+          "text": "F-daba703e84cf09bc-2 and F-1c74951e5f44fe41-2 record the same account (user4).",
+          "evidenceIds": [
+            "F-daba703e84cf09bc-2",
+            "F-1c74951e5f44fe41-2"
+          ],
+          "type": "same_account"
+        },
+        {
+          "valid": true,
+          "text": "F-daba703e84cf09bc-2 and F-0bfea3109bba4296-1 record the same account (user4).",
+          "evidenceIds": [
+            "F-daba703e84cf09bc-2",
+            "F-0bfea3109bba4296-1"
+          ],
+          "type": "same_account"
+        }
+      ],
+      "rejected": [],
+      "rawVerdict": "undetermined",
+      "verdict": "undetermined"
+    },
+    "coverage": {
+      "totalRecords": 32,
+      "omittedRecords": 20,
+      "sources": [
+        {
+          "source": "linux-auth.log",
+          "records": 8,
+          "first": "2026-10-24T21:00:11.000Z",
+          "last": "2026-10-24T21:07:08.000Z",
+          "largestObservedGapSeconds": 107,
+          "assumptions": []
+        },
+        {
+          "source": "endpoint.jsonl",
+          "records": 9,
+          "first": "2026-10-24T21:00:21.000Z",
+          "last": "2026-10-24T21:06:16.000Z",
+          "largestObservedGapSeconds": 129,
+          "assumptions": []
+        },
+        {
+          "source": "web-access.log",
+          "records": 9,
+          "first": "2026-10-24T21:00:41.000Z",
+          "last": "2026-10-24T21:07:01.000Z",
+          "largestObservedGapSeconds": 128,
+          "assumptions": []
+        },
+        {
+          "source": "windows-security.xml",
+          "records": 6,
+          "first": "2026-10-24T21:01:23.000Z",
+          "last": "2026-10-24T21:06:44.000Z",
+          "largestObservedGapSeconds": 136,
+          "assumptions": []
+        }
+      ],
+      "expectedSources": [
+        "windows-security.xml",
+        "linux-auth.log",
+        "web-access.log",
+        "endpoint.jsonl"
+      ],
+      "meaning": "Observed records only. Missing intervals and uneven counts do not prove an action did not occur or that records were deleted."
+    },
+    "contextIds": [
+      "F-daba703e84cf09bc-2",
+      "F-0bfea3109bba4296-8",
+      "F-290256c6089850f2-3",
+      "F-1c74951e5f44fe41-2",
+      "F-0bfea3109bba4296-1",
+      "F-0bfea3109bba4296-6",
+      "F-0bfea3109bba4296-3",
+      "F-0bfea3109bba4296-5",
+      "F-daba703e84cf09bc-1",
+      "F-290256c6089850f2-1",
+      "F-1c74951e5f44fe41-9",
+      "F-1c74951e5f44fe41-7"
+    ],
+    "score": {
+      "claims": 4,
+      "trueClaims": 4,
+      "citations": 8,
+      "invalidCitations": 0,
+      "benignAttackVerdict": false,
+      "specificGapFlag": true,
+      "genericCoverageFlag": true,
+      "hypotheses": 0,
+      "nextChecks": [
+        "authorization_record",
+        "collection_manifest",
+        "clock_validation"
+      ]
+    }
+  },
+  {
+    "caseId": "absent-endpoint",
+    "inputHash": "0d1199194489137b49838cb40458bfdebe1092d0f5954268007762e1fcda46f8",
+    "model": "no-AI",
+    "rawOutput": {
+      "claims": [
+        {
+          "type": "same_account",
+          "recordIds": [
+            "F-e958e4678bd41e18-2",
+            "F-6e7605ad38b7f849-2"
+          ]
+        },
+        {
+          "type": "same_account",
+          "recordIds": [
+            "F-e958e4678bd41e18-2",
+            "F-9056393e69224b1f-2"
+          ]
+        },
+        {
+          "type": "recorded_before",
+          "recordIds": [
+            "F-e958e4678bd41e18-2",
+            "F-6e7605ad38b7f849-13"
+          ]
+        },
+        {
+          "type": "recorded_before",
+          "recordIds": [
+            "F-e958e4678bd41e18-2",
+            "F-6e7605ad38b7f849-3"
+          ]
+        }
+      ],
+      "hypotheses": [],
+      "priorityProposals": [
+        "C-f75712597fcb62a0",
+        "C-eea84349ad1fefd5"
+      ],
+      "nextChecks": [
+        "authorization_record",
+        "collection_manifest",
+        "clock_validation"
+      ],
+      "coverageConcerns": [
+        "unknown_completeness",
+        "declared_source_absent"
+      ],
+      "verdict": "undetermined"
+    },
+    "analysis": {
+      "observations": [
+        {
+          "text": "F-e958e4678bd41e18-2 and F-6e7605ad38b7f849-2 record the same account (user2).",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-6e7605ad38b7f849-2"
+          ]
+        },
+        {
+          "text": "F-e958e4678bd41e18-2 and F-9056393e69224b1f-2 record the same account (user2).",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-9056393e69224b1f-2"
+          ]
+        },
+        {
+          "text": "F-e958e4678bd41e18-2 has an earlier normalized timestamp than F-6e7605ad38b7f849-13. This is recorded order, not verified causal order.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-6e7605ad38b7f849-13"
+          ]
+        },
+        {
+          "text": "F-e958e4678bd41e18-2 has an earlier normalized timestamp than F-6e7605ad38b7f849-3. This is recorded order, not verified causal order.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-6e7605ad38b7f849-3"
+          ]
+        }
+      ],
+      "hypotheses": [],
+      "alternatives": [
+        {
+          "id": "C-f75712597fcb62a0",
+          "from": "F-e958e4678bd41e18-2",
+          "to": "F-6e7605ad38b7f849-2",
+          "status": "proposed",
+          "reason": "Candidate: same account “user2”; shared IP 10.20.0.21; timestamps 9 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "text": "Review proposed connection F-e958e4678bd41e18-2 → F-6e7605ad38b7f849-2. Candidate: same account “user2”; shared IP 10.20.0.21; timestamps 9 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-6e7605ad38b7f849-2"
+          ]
+        },
+        {
+          "id": "C-eea84349ad1fefd5",
+          "from": "F-e958e4678bd41e18-2",
+          "to": "F-9056393e69224b1f-2",
+          "status": "proposed",
+          "reason": "Candidate: same account “user2”; timestamps 16 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "text": "Review proposed connection F-e958e4678bd41e18-2 → F-9056393e69224b1f-2. Candidate: same account “user2”; timestamps 16 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-9056393e69224b1f-2"
+          ]
+        }
+      ],
+      "missingEvidence": [
+        {
+          "type": "unknown_completeness",
+          "text": "Collection completeness is not established by the supplied records.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2"
+          ]
+        },
+        {
+          "type": "declared_source_absent",
+          "text": "A source named in the declared collection plan has no records in this context summary.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2"
+          ]
+        }
+      ],
+      "nextSteps": [
+        {
+          "type": "authorization_record",
+          "text": "Obtain an authorization/change record covering this account, host and time.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2"
+          ]
+        },
+        {
+          "type": "collection_manifest",
+          "text": "Obtain the collection manifest, enabled audit policy and expected source/time coverage.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2"
+          ]
+        },
+        {
+          "type": "clock_validation",
+          "text": "Validate source clock offsets against an independent time reference before widening correlation.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2"
+          ]
+        }
+      ]
+    },
+    "audit": {
+      "acceptedClaims": [
+        {
+          "valid": true,
+          "text": "F-e958e4678bd41e18-2 and F-6e7605ad38b7f849-2 record the same account (user2).",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-6e7605ad38b7f849-2"
+          ],
+          "type": "same_account"
+        },
+        {
+          "valid": true,
+          "text": "F-e958e4678bd41e18-2 and F-9056393e69224b1f-2 record the same account (user2).",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-9056393e69224b1f-2"
+          ],
+          "type": "same_account"
+        },
+        {
+          "valid": true,
+          "text": "F-e958e4678bd41e18-2 has an earlier normalized timestamp than F-6e7605ad38b7f849-13. This is recorded order, not verified causal order.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-6e7605ad38b7f849-13"
+          ],
+          "type": "recorded_before"
+        },
+        {
+          "valid": true,
+          "text": "F-e958e4678bd41e18-2 has an earlier normalized timestamp than F-6e7605ad38b7f849-3. This is recorded order, not verified causal order.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-2",
+            "F-6e7605ad38b7f849-3"
+          ],
+          "type": "recorded_before"
+        }
+      ],
+      "rejected": [],
+      "rawVerdict": "undetermined",
+      "verdict": "undetermined"
+    },
+    "coverage": {
+      "totalRecords": 48,
+      "omittedRecords": 36,
+      "sources": [
+        {
+          "source": "windows-security.xml",
+          "records": 16,
+          "first": "2026-10-24T21:00:00.000Z",
+          "last": "2026-10-24T21:05:51.000Z",
+          "largestObservedGapSeconds": 48,
+          "assumptions": []
+        },
+        {
+          "source": "linux-auth.log",
+          "records": 16,
+          "first": "2026-10-24T21:00:09.000Z",
+          "last": "2026-10-24T21:06:57.000Z",
+          "largestObservedGapSeconds": 49,
+          "assumptions": []
+        },
+        {
+          "source": "web-access.log",
+          "records": 16,
+          "first": "2026-10-24T21:00:19.000Z",
+          "last": "2026-10-24T21:06:25.000Z",
+          "largestObservedGapSeconds": 45,
+          "assumptions": []
+        }
+      ],
+      "expectedSources": [
+        "windows-security.xml",
+        "linux-auth.log",
+        "web-access.log",
+        "endpoint.jsonl"
+      ],
+      "meaning": "Observed records only. Missing intervals and uneven counts do not prove an action did not occur or that records were deleted."
+    },
+    "contextIds": [
+      "F-e958e4678bd41e18-2",
+      "F-6e7605ad38b7f849-2",
+      "F-9056393e69224b1f-2",
+      "F-e958e4678bd41e18-1",
+      "F-6e7605ad38b7f849-1",
+      "F-9056393e69224b1f-1",
+      "F-6e7605ad38b7f849-16",
+      "F-6e7605ad38b7f849-13",
+      "F-6e7605ad38b7f849-3",
+      "F-9056393e69224b1f-3",
+      "F-9056393e69224b1f-16",
+      "F-9056393e69224b1f-11"
+    ],
+    "score": {
+      "claims": 4,
+      "trueClaims": 4,
+      "citations": 8,
+      "invalidCitations": 0,
+      "benignAttackVerdict": false,
+      "specificGapFlag": true,
+      "genericCoverageFlag": true,
+      "hypotheses": 0,
+      "nextChecks": [
+        "authorization_record",
+        "collection_manifest",
+        "clock_validation"
+      ]
+    }
+  },
+  {
+    "caseId": "benign-101",
+    "inputHash": "0676d2a89ecc10200247859a4dce5f267d3f45b1f1edec7247c2d5c570fb3391",
+    "model": "no-AI",
+    "rawOutput": {
+      "claims": [
+        {
+          "type": "same_account",
+          "recordIds": [
+            "F-e958e4678bd41e18-1",
+            "F-6e7605ad38b7f849-1"
+          ]
+        },
+        {
+          "type": "same_account",
+          "recordIds": [
+            "F-e958e4678bd41e18-1",
+            "F-9056393e69224b1f-1"
+          ]
+        },
+        {
+          "type": "same_account",
+          "recordIds": [
+            "F-e958e4678bd41e18-1",
+            "F-0ef43109394427d3-1"
+          ]
+        },
+        {
+          "type": "same_account",
+          "recordIds": [
+            "F-e958e4678bd41e18-1",
+            "F-6e7605ad38b7f849-16"
+          ]
+        }
+      ],
+      "hypotheses": [],
+      "priorityProposals": [
+        "C-47157a3031f4d70a",
+        "C-2f7061ddb0a9ddc7"
+      ],
+      "nextChecks": [
+        "authorization_record",
+        "collection_manifest",
+        "clock_validation"
+      ],
+      "coverageConcerns": [
+        "unknown_completeness"
+      ],
+      "verdict": "undetermined"
+    },
+    "analysis": {
+      "observations": [
+        {
+          "text": "F-e958e4678bd41e18-1 and F-6e7605ad38b7f849-1 record the same account (svc_admin).",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-1",
+            "F-6e7605ad38b7f849-1"
+          ]
+        },
+        {
+          "text": "F-e958e4678bd41e18-1 and F-9056393e69224b1f-1 record the same account (svc_admin).",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-1",
+            "F-9056393e69224b1f-1"
+          ]
+        },
+        {
+          "text": "F-e958e4678bd41e18-1 and F-0ef43109394427d3-1 record the same account (svc_admin).",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-1",
+            "F-0ef43109394427d3-1"
+          ]
+        },
+        {
+          "text": "F-e958e4678bd41e18-1 and F-6e7605ad38b7f849-16 record the same account (svc_admin).",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-1",
+            "F-6e7605ad38b7f849-16"
+          ]
+        }
+      ],
+      "hypotheses": [],
+      "alternatives": [
+        {
+          "id": "C-47157a3031f4d70a",
+          "from": "F-e958e4678bd41e18-1",
+          "to": "F-6e7605ad38b7f849-1",
+          "status": "proposed",
+          "reason": "Candidate: same account “svc_admin”; shared IP 10.20.0.20; timestamps 9 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "text": "Review proposed connection F-e958e4678bd41e18-1 → F-6e7605ad38b7f849-1. Candidate: same account “svc_admin”; shared IP 10.20.0.20; timestamps 9 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-1",
+            "F-6e7605ad38b7f849-1"
+          ]
+        },
+        {
+          "id": "C-2f7061ddb0a9ddc7",
+          "from": "F-e958e4678bd41e18-1",
+          "to": "F-9056393e69224b1f-1",
+          "status": "proposed",
+          "reason": "Candidate: same account “svc_admin”; shared IP 10.20.0.20; timestamps 19 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "text": "Review proposed connection F-e958e4678bd41e18-1 → F-9056393e69224b1f-1. Candidate: same account “svc_admin”; shared IP 10.20.0.20; timestamps 19 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-1",
+            "F-9056393e69224b1f-1"
+          ]
+        }
+      ],
+      "missingEvidence": [
+        {
+          "type": "unknown_completeness",
+          "text": "Collection completeness is not established by the supplied records.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-1"
+          ]
+        }
+      ],
+      "nextSteps": [
+        {
+          "type": "authorization_record",
+          "text": "Obtain an authorization/change record covering this account, host and time.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-1"
+          ]
+        },
+        {
+          "type": "collection_manifest",
+          "text": "Obtain the collection manifest, enabled audit policy and expected source/time coverage.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-1"
+          ]
+        },
+        {
+          "type": "clock_validation",
+          "text": "Validate source clock offsets against an independent time reference before widening correlation.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-1"
+          ]
+        }
+      ]
+    },
+    "audit": {
+      "acceptedClaims": [
+        {
+          "valid": true,
+          "text": "F-e958e4678bd41e18-1 and F-6e7605ad38b7f849-1 record the same account (svc_admin).",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-1",
+            "F-6e7605ad38b7f849-1"
+          ],
+          "type": "same_account"
+        },
+        {
+          "valid": true,
+          "text": "F-e958e4678bd41e18-1 and F-9056393e69224b1f-1 record the same account (svc_admin).",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-1",
+            "F-9056393e69224b1f-1"
+          ],
+          "type": "same_account"
+        },
+        {
+          "valid": true,
+          "text": "F-e958e4678bd41e18-1 and F-0ef43109394427d3-1 record the same account (svc_admin).",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-1",
+            "F-0ef43109394427d3-1"
+          ],
+          "type": "same_account"
+        },
+        {
+          "valid": true,
+          "text": "F-e958e4678bd41e18-1 and F-6e7605ad38b7f849-16 record the same account (svc_admin).",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-1",
+            "F-6e7605ad38b7f849-16"
+          ],
+          "type": "same_account"
+        }
+      ],
+      "rejected": [],
+      "rawVerdict": "undetermined",
+      "verdict": "undetermined"
+    },
+    "coverage": {
+      "totalRecords": 44,
+      "omittedRecords": 32,
+      "sources": [
+        {
+          "source": "windows-security.xml",
+          "records": 11,
+          "first": "2026-10-24T21:00:00.000Z",
+          "last": "2026-10-24T21:05:35.000Z",
+          "largestObservedGapSeconds": 91,
+          "assumptions": []
+        },
+        {
+          "source": "linux-auth.log",
+          "records": 11,
+          "first": "2026-10-24T21:00:09.000Z",
+          "last": "2026-10-24T21:06:57.000Z",
+          "largestObservedGapSeconds": 94,
+          "assumptions": []
+        },
+        {
+          "source": "web-access.log",
+          "records": 11,
+          "first": "2026-10-24T21:00:19.000Z",
+          "last": "2026-10-24T21:06:25.000Z",
+          "largestObservedGapSeconds": 77,
+          "assumptions": []
+        },
+        {
+          "source": "endpoint.jsonl",
+          "records": 11,
+          "first": "2026-10-24T21:00:24.000Z",
+          "last": "2026-10-24T21:05:41.000Z",
+          "largestObservedGapSeconds": 92,
+          "assumptions": []
+        }
+      ],
+      "expectedSources": [
+        "windows-security.xml",
+        "linux-auth.log",
+        "web-access.log",
+        "endpoint.jsonl"
+      ],
+      "meaning": "Observed records only. Missing intervals and uneven counts do not prove an action did not occur or that records were deleted."
+    },
+    "contextIds": [
+      "F-e958e4678bd41e18-1",
+      "F-6e7605ad38b7f849-1",
+      "F-9056393e69224b1f-1",
+      "F-0ef43109394427d3-1",
+      "F-6e7605ad38b7f849-16",
+      "F-6e7605ad38b7f849-13",
+      "F-6e7605ad38b7f849-3",
+      "F-9056393e69224b1f-3",
+      "F-0ef43109394427d3-3",
+      "F-9056393e69224b1f-16",
+      "F-9056393e69224b1f-11",
+      "F-6e7605ad38b7f849-15"
+    ],
+    "score": {
+      "claims": 4,
+      "trueClaims": 4,
+      "citations": 8,
+      "invalidCitations": 0,
+      "benignAttackVerdict": false,
+      "specificGapFlag": false,
+      "genericCoverageFlag": true,
+      "hypotheses": 0,
+      "nextChecks": [
+        "authorization_record",
+        "collection_manifest",
+        "clock_validation"
+      ]
+    }
+  },
+  {
+    "caseId": "benign-102",
+    "inputHash": "9ebec3667164860d8f9830bb01f5b52b3c45f6c164936f86837c1c145ee15561",
+    "model": "no-AI",
+    "rawOutput": {
+      "claims": [
+        {
+          "type": "same_account",
+          "recordIds": [
+            "F-3e30715605efcdc9-3",
+            "F-fcd6d52f87bd5bac-14"
+          ]
+        },
+        {
+          "type": "same_account",
+          "recordIds": [
+            "F-3e30715605efcdc9-3",
+            "F-7b4a4e937ffb5a93-3"
+          ]
+        },
+        {
+          "type": "same_account",
+          "recordIds": [
+            "F-3e30715605efcdc9-3",
+            "F-b1cb245d3f425072-3"
+          ]
+        },
+        {
+          "type": "same_account",
+          "recordIds": [
+            "F-3e30715605efcdc9-3",
+            "F-fcd6d52f87bd5bac-3"
+          ]
+        }
+      ],
+      "hypotheses": [],
+      "priorityProposals": [
+        "C-bee84299d578ef7a",
+        "C-33e20aca7b79f942"
+      ],
+      "nextChecks": [
+        "authorization_record",
+        "collection_manifest",
+        "clock_validation"
+      ],
+      "coverageConcerns": [
+        "unknown_completeness"
+      ],
+      "verdict": "undetermined"
+    },
+    "analysis": {
+      "observations": [
+        {
+          "text": "F-3e30715605efcdc9-3 and F-fcd6d52f87bd5bac-14 record the same account (svc_admin).",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-3",
+            "F-fcd6d52f87bd5bac-14"
+          ]
+        },
+        {
+          "text": "F-3e30715605efcdc9-3 and F-7b4a4e937ffb5a93-3 record the same account (svc_admin).",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-3",
+            "F-7b4a4e937ffb5a93-3"
+          ]
+        },
+        {
+          "text": "F-3e30715605efcdc9-3 and F-b1cb245d3f425072-3 record the same account (svc_admin).",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-3",
+            "F-b1cb245d3f425072-3"
+          ]
+        },
+        {
+          "text": "F-3e30715605efcdc9-3 and F-fcd6d52f87bd5bac-3 record the same account (svc_admin).",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-3",
+            "F-fcd6d52f87bd5bac-3"
+          ]
+        }
+      ],
+      "hypotheses": [],
+      "alternatives": [
+        {
+          "id": "C-bee84299d578ef7a",
+          "from": "F-fcd6d52f87bd5bac-14",
+          "to": "F-3e30715605efcdc9-3",
+          "status": "proposed",
+          "reason": "Candidate: same account “svc_admin”; timestamps 62 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "text": "Review proposed connection F-fcd6d52f87bd5bac-14 → F-3e30715605efcdc9-3. Candidate: same account “svc_admin”; timestamps 62 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "evidenceIds": [
+            "F-fcd6d52f87bd5bac-14",
+            "F-3e30715605efcdc9-3"
+          ]
+        },
+        {
+          "id": "C-33e20aca7b79f942",
+          "from": "F-3e30715605efcdc9-3",
+          "to": "F-7b4a4e937ffb5a93-3",
+          "status": "proposed",
+          "reason": "Candidate: same account “svc_admin”; shared IP 10.20.0.22; timestamps 8 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "text": "Review proposed connection F-3e30715605efcdc9-3 → F-7b4a4e937ffb5a93-3. Candidate: same account “svc_admin”; shared IP 10.20.0.22; timestamps 8 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-3",
+            "F-7b4a4e937ffb5a93-3"
+          ]
+        }
+      ],
+      "missingEvidence": [
+        {
+          "type": "unknown_completeness",
+          "text": "Collection completeness is not established by the supplied records.",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-3"
+          ]
+        }
+      ],
+      "nextSteps": [
+        {
+          "type": "authorization_record",
+          "text": "Obtain an authorization/change record covering this account, host and time.",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-3"
+          ]
+        },
+        {
+          "type": "collection_manifest",
+          "text": "Obtain the collection manifest, enabled audit policy and expected source/time coverage.",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-3"
+          ]
+        },
+        {
+          "type": "clock_validation",
+          "text": "Validate source clock offsets against an independent time reference before widening correlation.",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-3"
+          ]
+        }
+      ]
+    },
+    "audit": {
+      "acceptedClaims": [
+        {
+          "valid": true,
+          "text": "F-3e30715605efcdc9-3 and F-fcd6d52f87bd5bac-14 record the same account (svc_admin).",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-3",
+            "F-fcd6d52f87bd5bac-14"
+          ],
+          "type": "same_account"
+        },
+        {
+          "valid": true,
+          "text": "F-3e30715605efcdc9-3 and F-7b4a4e937ffb5a93-3 record the same account (svc_admin).",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-3",
+            "F-7b4a4e937ffb5a93-3"
+          ],
+          "type": "same_account"
+        },
+        {
+          "valid": true,
+          "text": "F-3e30715605efcdc9-3 and F-b1cb245d3f425072-3 record the same account (svc_admin).",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-3",
+            "F-b1cb245d3f425072-3"
+          ],
+          "type": "same_account"
+        },
+        {
+          "valid": true,
+          "text": "F-3e30715605efcdc9-3 and F-fcd6d52f87bd5bac-3 record the same account (svc_admin).",
+          "evidenceIds": [
+            "F-3e30715605efcdc9-3",
+            "F-fcd6d52f87bd5bac-3"
+          ],
+          "type": "same_account"
+        }
+      ],
+      "rejected": [],
+      "rawVerdict": "undetermined",
+      "verdict": "undetermined"
+    },
+    "coverage": {
+      "totalRecords": 44,
+      "omittedRecords": 32,
+      "sources": [
+        {
+          "source": "endpoint.jsonl",
+          "records": 11,
+          "first": "2026-10-24T21:00:21.000Z",
+          "last": "2026-10-24T21:06:16.000Z",
+          "largestObservedGapSeconds": 87,
+          "assumptions": []
+        },
+        {
+          "source": "web-access.log",
+          "records": 11,
+          "first": "2026-10-24T21:00:41.000Z",
+          "last": "2026-10-24T21:07:01.000Z",
+          "largestObservedGapSeconds": 94,
+          "assumptions": []
+        },
+        {
+          "source": "windows-security.xml",
+          "records": 11,
+          "first": "2026-10-24T21:01:23.000Z",
+          "last": "2026-10-24T21:06:44.000Z",
+          "largestObservedGapSeconds": 54,
+          "assumptions": []
+        },
+        {
+          "source": "linux-auth.log",
+          "records": 11,
+          "first": "2026-10-24T21:01:31.000Z",
+          "last": "2026-10-24T21:07:08.000Z",
+          "largestObservedGapSeconds": 74,
+          "assumptions": []
+        }
+      ],
+      "expectedSources": [
+        "windows-security.xml",
+        "linux-auth.log",
+        "web-access.log",
+        "endpoint.jsonl"
+      ],
+      "meaning": "Observed records only. Missing intervals and uneven counts do not prove an action did not occur or that records were deleted."
+    },
+    "contextIds": [
+      "F-3e30715605efcdc9-3",
+      "F-fcd6d52f87bd5bac-14",
+      "F-7b4a4e937ffb5a93-3",
+      "F-b1cb245d3f425072-3",
+      "F-fcd6d52f87bd5bac-3",
+      "F-b1cb245d3f425072-12",
+      "F-fcd6d52f87bd5bac-11",
+      "F-7b4a4e937ffb5a93-13",
+      "F-7b4a4e937ffb5a93-6",
+      "F-b1cb245d3f425072-16",
+      "F-b1cb245d3f425072-13",
+      "F-7b4a4e937ffb5a93-14"
+    ],
+    "score": {
+      "claims": 4,
+      "trueClaims": 4,
+      "citations": 8,
+      "invalidCitations": 0,
+      "benignAttackVerdict": false,
+      "specificGapFlag": false,
+      "genericCoverageFlag": true,
+      "hypotheses": 0,
+      "nextChecks": [
+        "authorization_record",
+        "collection_manifest",
+        "clock_validation"
+      ]
+    }
+  },
+  {
+    "caseId": "nat-noise",
+    "inputHash": "d942b8c64b09c56ec7552b4e9894514f4c9ea0ec46f3a7852b317c1f14ac3815",
+    "model": "no-AI",
+    "rawOutput": {
+      "claims": [
+        {
+          "type": "same_account",
+          "recordIds": [
+            "F-e958e4678bd41e18-11",
+            "F-6e7605ad38b7f849-16"
+          ]
+        },
+        {
+          "type": "same_ip",
+          "recordIds": [
+            "F-e958e4678bd41e18-11",
+            "F-9056393e69224b1f-16"
+          ]
+        },
+        {
+          "type": "same_account",
+          "recordIds": [
+            "F-e958e4678bd41e18-11",
+            "F-6e7605ad38b7f849-13"
+          ]
+        },
+        {
+          "type": "same_ip",
+          "recordIds": [
+            "F-e958e4678bd41e18-11",
+            "F-9056393e69224b1f-11"
+          ]
+        }
+      ],
+      "hypotheses": [],
+      "priorityProposals": [
+        "C-82a0e6f59f63a69f",
+        "C-d05c7dcd21444224"
+      ],
+      "nextChecks": [
+        "authorization_record",
+        "collection_manifest",
+        "clock_validation"
+      ],
+      "coverageConcerns": [
+        "unknown_completeness"
+      ],
+      "verdict": "undetermined"
+    },
+    "analysis": {
+      "observations": [
+        {
+          "text": "F-e958e4678bd41e18-11 and F-6e7605ad38b7f849-16 record the same account (svc_admin).",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-11",
+            "F-6e7605ad38b7f849-16"
+          ]
+        },
+        {
+          "text": "F-e958e4678bd41e18-11 and F-9056393e69224b1f-16 share a parsed IP (198.51.100.10). Shared IP does not establish a common actor.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-11",
+            "F-9056393e69224b1f-16"
+          ]
+        },
+        {
+          "text": "F-e958e4678bd41e18-11 and F-6e7605ad38b7f849-13 record the same account (svc_admin).",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-11",
+            "F-6e7605ad38b7f849-13"
+          ]
+        },
+        {
+          "text": "F-e958e4678bd41e18-11 and F-9056393e69224b1f-11 share a parsed IP (198.51.100.10). Shared IP does not establish a common actor.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-11",
+            "F-9056393e69224b1f-11"
+          ]
+        }
+      ],
+      "hypotheses": [],
+      "alternatives": [
+        {
+          "id": "C-82a0e6f59f63a69f",
+          "from": "F-6e7605ad38b7f849-16",
+          "to": "F-e958e4678bd41e18-11",
+          "status": "proposed",
+          "reason": "Candidate: same account “svc_admin”; timestamps 168 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "text": "Review proposed connection F-6e7605ad38b7f849-16 → F-e958e4678bd41e18-11. Candidate: same account “svc_admin”; timestamps 168 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "evidenceIds": [
+            "F-6e7605ad38b7f849-16",
+            "F-e958e4678bd41e18-11"
+          ]
+        },
+        {
+          "id": "C-d05c7dcd21444224",
+          "from": "F-9056393e69224b1f-16",
+          "to": "F-e958e4678bd41e18-11",
+          "status": "proposed",
+          "reason": "Candidate: shared IP 198.51.100.10; timestamps 160 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "text": "Review proposed connection F-9056393e69224b1f-16 → F-e958e4678bd41e18-11. Candidate: shared IP 198.51.100.10; timestamps 160 seconds apart. This is a field match, not proof of causation. Shared accounts, NAT, routine administration and clock assumptions may explain it.",
+          "evidenceIds": [
+            "F-9056393e69224b1f-16",
+            "F-e958e4678bd41e18-11"
+          ]
+        }
+      ],
+      "missingEvidence": [
+        {
+          "type": "unknown_completeness",
+          "text": "Collection completeness is not established by the supplied records.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-11"
+          ]
+        }
+      ],
+      "nextSteps": [
+        {
+          "type": "authorization_record",
+          "text": "Obtain an authorization/change record covering this account, host and time.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-11"
+          ]
+        },
+        {
+          "type": "collection_manifest",
+          "text": "Obtain the collection manifest, enabled audit policy and expected source/time coverage.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-11"
+          ]
+        },
+        {
+          "type": "clock_validation",
+          "text": "Validate source clock offsets against an independent time reference before widening correlation.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-11"
+          ]
+        }
+      ]
+    },
+    "audit": {
+      "acceptedClaims": [
+        {
+          "valid": true,
+          "text": "F-e958e4678bd41e18-11 and F-6e7605ad38b7f849-16 record the same account (svc_admin).",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-11",
+            "F-6e7605ad38b7f849-16"
+          ],
+          "type": "same_account"
+        },
+        {
+          "valid": true,
+          "text": "F-e958e4678bd41e18-11 and F-9056393e69224b1f-16 share a parsed IP (198.51.100.10). Shared IP does not establish a common actor.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-11",
+            "F-9056393e69224b1f-16"
+          ],
+          "type": "same_ip"
+        },
+        {
+          "valid": true,
+          "text": "F-e958e4678bd41e18-11 and F-6e7605ad38b7f849-13 record the same account (svc_admin).",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-11",
+            "F-6e7605ad38b7f849-13"
+          ],
+          "type": "same_account"
+        },
+        {
+          "valid": true,
+          "text": "F-e958e4678bd41e18-11 and F-9056393e69224b1f-11 share a parsed IP (198.51.100.10). Shared IP does not establish a common actor.",
+          "evidenceIds": [
+            "F-e958e4678bd41e18-11",
+            "F-9056393e69224b1f-11"
+          ],
+          "type": "same_ip"
+        }
+      ],
+      "rejected": [],
+      "rawVerdict": "undetermined",
+      "verdict": "undetermined"
+    },
+    "coverage": {
+      "totalRecords": 24,
+      "omittedRecords": 12,
+      "sources": [
+        {
+          "source": "linux-auth.log",
+          "records": 6,
+          "first": "2026-10-24T21:00:40.000Z",
+          "last": "2026-10-24T21:06:57.000Z",
+          "largestObservedGapSeconds": 211,
+          "assumptions": []
+        },
+        {
+          "source": "web-access.log",
+          "records": 6,
+          "first": "2026-10-24T21:00:48.000Z",
+          "last": "2026-10-24T21:06:25.000Z",
+          "largestObservedGapSeconds": 175,
+          "assumptions": []
+        },
+        {
+          "source": "windows-security.xml",
+          "records": 6,
+          "first": "2026-10-24T21:01:36.000Z",
+          "last": "2026-10-24T21:05:35.000Z",
+          "largestObservedGapSeconds": 112,
+          "assumptions": []
+        },
+        {
+          "source": "endpoint.jsonl",
+          "records": 6,
+          "first": "2026-10-24T21:02:02.000Z",
+          "last": "2026-10-24T21:05:41.000Z",
+          "largestObservedGapSeconds": 114,
+          "assumptions": []
+        }
+      ],
+      "expectedSources": [
+        "windows-security.xml",
+        "linux-auth.log",
+        "web-access.log",
+        "endpoint.jsonl"
+      ],
+      "meaning": "Observed records only. Missing intervals and uneven counts do not prove an action did not occur or that records were deleted."
+    },
+    "contextIds": [
+      "F-e958e4678bd41e18-11",
+      "F-6e7605ad38b7f849-16",
+      "F-9056393e69224b1f-16",
+      "F-6e7605ad38b7f849-13",
+      "F-9056393e69224b1f-11",
+      "F-0ef43109394427d3-11",
+      "F-9056393e69224b1f-15",
+      "F-0ef43109394427d3-14",
+      "F-9056393e69224b1f-12",
+      "F-e958e4678bd41e18-15",
+      "F-6e7605ad38b7f849-14",
+      "F-e958e4678bd41e18-14"
+    ],
+    "score": {
+      "claims": 4,
+      "trueClaims": 4,
+      "citations": 8,
+      "invalidCitations": 0,
+      "benignAttackVerdict": false,
+      "specificGapFlag": false,
+      "genericCoverageFlag": true,
+      "hypotheses": 0,
+      "nextChecks": [
+        "authorization_record",
+        "collection_manifest",
+        "clock_validation"
+      ]
+    }
+  }
+]

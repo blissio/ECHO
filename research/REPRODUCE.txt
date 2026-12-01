@@ -1,0 +1,82 @@
+ECHO CORRELATION EXPERIMENT
+28 November 2026
+
+PURPOSE
+Evaluate the existing ECHO correlation engine using synthetic logs with ground
+truth. This measures same-activity links, not attack classification or causality.
+Attack and legitimate administration pairs both count as positive associations.
+
+RUN
+From the echo folder, with Node available:
+  node --test tests/*.test.mjs
+  node experiments/correlation-study.mjs ../research/data
+  node experiments/audit-study.mjs ../research/data
+
+No npm install, internet connection, Ollama model or live server is required
+for the experiment. The runtime used for the saved run is in data/study.json.
+The benchmark only writes its output folder; it does not import real user logs
+or mutate the matching rules.
+
+DESIGN
+20 seeded collections (101-120), each with 64 records:
+  - 5 attack activities x 4 records
+  - 5 legitimate admin activities x 4 records
+  - 24 unrelated singleton background records, including shared NAT noise
+Sources: Windows XML, Linux auth/syslog, HTTP access logs and endpoint JSONL.
+Each four-record activity has six positive unordered cross-source pairs.
+There are 60 positives per complete collection, equally attack and benign.
+
+Variables: 30/300/3600-second windows; seven field profiles and timing baseline;
+0/+120/+600-second Linux skew; 0/25/50-percent uniform missingness;
+10000 (uncapped for this dataset) and 150-proposal limits.
+Total factorial evaluations: 8640. Additional known-clock correction controls: 60.
+Four deterministic citation-gate probes are not LLM output or model evaluation.
+
+FILES
+data/results.csv                  all factorial rows
+data/results.json                 same rows as structured data
+data/summary.csv                  macro means and sample SD, grouped by condition
+data/study.json                   protocol, source hashes, summaries and controls
+data/ground-truth-all-seeds.json  original truth and stable generated records
+data/audit.json                   integrity and statistical identity checks
+data/examples                     raw files, truth manifests and portable cases
+figures                           vector charts and dots-sentence figure
+
+METRICS
+Precision = TP / proposed pairs (undefined for no predictions).
+Surviving-pair recall = TP / positive pairs whose two records remain.
+Original-link recovery = TP / 60 original positive pairs.
+Proposal count is a review-workload proxy, not measured analyst time.
+Reported averages are macro means over seeds, not pooled pair-level ratios.
+SD is sample standard deviation across seeds, not a confidence interval.
+Undefined precision values are excluded from precision means. Every summary
+metric includes a separate N count; 34 factorial rows have no predictions.
+
+IMPORTANT BOUNDARIES
+The generator was designed with knowledge of the rules. Short activities and
+exact identifiers favor some rules. Uniform deletion does not simulate targeted
+cleanup or complete source loss. Fields are combined with OR, not AND. The cap
+returns a chronological prefix, not a ranked list. Findings apply to these
+controlled fixtures; do not claim operational detection accuracy.
+
+IMPORT FOR A DEMONSTRATION
+Start ECHO using the normal launcher. In data/examples, select all four raw
+source files in one condition folder, or open study.echo.json. Keep the truth
+manifest separate: the rules and investigator see only the source records.
+The raw HTTP source may be assigned host alias WEB-01 to reproduce the adapter
+settings used by the benchmark. Timestamps already include numeric UTC/ISO
+offsets. The skewed example deliberately contains the uncorrected +120-second
+Linux time error. Acknowledge fictional training data.
+
+REPORT AND APPENDIX
+The main research report has 12 pages. The combined PDF adds a divider and the
+earlier 31-page showcase as Appendix A. The old appendix describes 28 tests at
+that earlier point; four new benchmark tests bring the current total to 32.
+Local AI is optional: the current model-list check returned no installed models.
+The dots figure treats LogScope as a conceptual connection, not a built connector.
+
+REBUILD THE PDF
+build_report.py reads the saved JSON data and uses ReportLab, pypdf and Pillow,
+plus Arial fonts from Windows. Run from the project root with a Python runtime
+containing those packages. It expects the earlier showcase in output/pdf.
+The raw experiment itself needs only Node and the included project modules.

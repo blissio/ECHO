@@ -1,0 +1,23 @@
+{
+  "changes": [
+    "Automatic collection checks always displayed independently of model selections",
+    "Code-authored hypothesis testing checklist",
+    "Optional 600-second patient mode; default 240-second pilot behavior unchanged"
+  ],
+  "historicalSourceHashes": {
+    "echo/dist/detective.js": "57b83a98b56579c3237303e9bf9087e6764fa468de711c3178657e68a7d69cfa",
+    "echo/detective-api.mjs": "2ada231f029b5594dc5a0cf3b9a8508ec3efad39226650e31dac6926399389aa",
+    "echo/experiments/correlation-study.mjs": "83624f197b8b94dbc3ae8819c625fdc90f67cda45a34bd4685235004d7d3d5a4"
+  },
+  "archivedHashes": {
+    "echo/dist/detective.js": "57b83a98b56579c3237303e9bf9087e6764fa468de711c3178657e68a7d69cfa",
+    "echo/detective-api.mjs": "2ada231f029b5594dc5a0cf3b9a8508ec3efad39226650e31dac6926399389aa",
+    "echo/experiments/correlation-study.mjs": "83624f197b8b94dbc3ae8819c625fdc90f67cda45a34bd4685235004d7d3d5a4"
+  },
+  "currentSourceHashes": {
+    "echo/dist/detective.js": "57b83a98b56579c3237303e9bf9087e6764fa468de711c3178657e68a7d69cfa",
+    "echo/detective-api.mjs": "2d0302bfc065b74d00ba9eaf1f4b35c518a2dc75ce2955a7315c2ee20f1309c2",
+    "echo/experiments/correlation-study.mjs": "83624f197b8b94dbc3ae8819c625fdc90f67cda45a34bd4685235004d7d3d5a4"
+  },
+  "interpretation": "Original pilot used archived sources. The only inference-core change is configurable timeout; auditor and prompt are unchanged. Preserve original raw scores."
+}
